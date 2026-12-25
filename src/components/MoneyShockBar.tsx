@@ -1,0 +1,80 @@
+import React from 'react'
+import type { CurrencyFormat, LangCode } from '../types/game'
+import { formatMoney } from '../engine/loanMath'
+
+interface MoneyShockBarProps {
+  principal: number
+  baseLabel?: string
+  totalRepaid: number
+  profit: number
+  currency: CurrencyFormat
+  lang?: LangCode
+  compact?: boolean
+}
+
+export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
+  principal,
+  baseLabel,
+  totalRepaid,
+  profit,
+  currency,
+  lang = 'en',
+  compact = false,
+}) => {
+  const safeTotal = Math.max(totalRepaid, principal, 1)
+  const principalPct = Math.max(14, Math.min(92, Math.round((principal / safeTotal) * 100)))
+  const extraPct = Math.max(0, 100 - principalPct)
+  const extraRatePct = Math.round((profit / Math.max(1, principal)) * 100)
+
+  const defaultBaseLbl =
+    lang === 'hi' ? 'लोन लिया (असली)' : lang === 'hinglish' ? 'Loan Liya (Asli)' : 'Borrowed'
+  const totalLbl =
+    lang === 'hi' ? 'कुल वापसी' : lang === 'hinglish' ? 'Kul Wapsi' : 'Total Repaid'
+  const barBaseLbl =
+    lang === 'hi' ? 'मूलधन' : lang === 'hinglish' ? 'Mool Dhan' : 'Principal'
+  const extraCalloutLbl =
+    lang === 'hi'
+      ? 'ग्राहक की जेब से एक्स्ट्रा गया:'
+      : lang === 'hinglish'
+        ? 'Customer Ki Jeb Se Extra Gaya:'
+        : 'Extra Paid in Interest & Fees:'
+
+  return (
+    <div className={`shock-bar-card ${compact ? 'shock-compact' : ''}`}>
+      <div className="shock-row-top">
+        <div className="shock-metric">
+          <span className="shock-lbl">{baseLabel ?? defaultBaseLbl}</span>
+          <strong className="shock-val-base">{formatMoney(principal, currency)}</strong>
+        </div>
+        <div className="shock-arrow" aria-hidden="true">
+          →
+        </div>
+        <div className="shock-metric shock-metric-right">
+          <span className="shock-lbl">{totalLbl}</span>
+          <strong className="shock-val-total">{formatMoney(totalRepaid, currency)}</strong>
+        </div>
+      </div>
+
+      {/* Visual magnitude bar */}
+      <div
+        className="shock-track"
+        role="img"
+        aria-label={`${barBaseLbl} ${principalPct}%, Extra Cost ${extraPct}%`}
+      >
+        <div className="shock-fill-base" style={{ width: `${principalPct}%` }}>
+          {principalPct >= 28 && <span>{barBaseLbl}</span>}
+        </div>
+        <div className="shock-fill-extra" style={{ width: `${extraPct}%` }}>
+          {extraPct >= 14 && <span className="shock-pct-pill">+{extraRatePct}%</span>}
+        </div>
+      </div>
+
+      <div className="shock-extra-callout">
+        <span>{extraCalloutLbl}</span>
+        <strong>
+          +{formatMoney(profit, currency)} ({extraRatePct}%)
+        </strong>
+      </div>
+    </div>
+  )
+}
