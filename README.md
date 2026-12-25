@@ -14,8 +14,8 @@ An interactive **Hindi & Hinglish Indian financial literacy web game** + built-i
   8. `BNPL` late-fee + CIBIL hit
   9. `Bullet Repayment Gold Loan` (interest-only cliff)
   10. `Final Boss Shaadi Loan` (stacked tenure, fees, insurance & monthly add-on)
-- **Dual Language Switcher:** `🇮🇳 हिंदी` and `🇮🇳 Hinglish`
-- **9:16 YouTube Shorts Studio Mode:** Open directly via `/?studio=1&ep=1` (Spacebar 6-beat director stepper, 3s guess timer, YouTube Safe-Zone overlay guide, and 45s Voiceover Teleprompter).
+- **Dual Language Switcher:** `हिंदी` and `Hinglish`
+- **Automated Actuarial Verification:** `npm run verify:math` runs 489 accounting, receipt-sum, and month-by-month amortization checks on every build.
 
 ## Local Development
 ```bash
