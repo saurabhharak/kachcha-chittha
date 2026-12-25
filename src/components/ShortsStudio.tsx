@@ -41,9 +41,9 @@ const BEAT_NAMES_HI = [
   '1. हुक (0–3s)',
   '2. ऑफर (3–12s)',
   '3. 3s टाइमर',
-  '4. मंज़ूर मुहर',
-  '5. कच्चा चिट्ठा',
-  '6. बचाव नियम',
+  '4. लोन पास',
+  '5. असली हिसाब',
+  '6. बचने का तरीका',
 ]
 
 const BEAT_NAMES_EN = [
@@ -196,12 +196,12 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
   const script = scenario.shortsScript
 
   const timerPrompt = isHindi
-    ? 'सबसे ज़्यादा कमाई किसमें — कमेंट में बताएँ'
+    ? 'सबसे ज़्यादा कमाई किसमें होगी — कमेंट में बताओ'
     : isHinglish
-      ? 'Sabse zyada kamai kisme — comment A, B ya C'
+      ? 'Sabse zyada kamai kisme hogi — comment mein batao'
       : 'Highest profit deal — comment A, B, or C'
 
-  const timerDoneLabel = isHindi ? 'समय' : 'Time'
+  const timerDoneLabel = isHindi ? 'टाइम खत्म' : 'Time up'
   const offerPrefix = isHindi ? 'ऑफर' : 'Offer'
 
   return (
@@ -378,7 +378,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
                 <div className="shorts-mantra-badge">
                   <ShieldCheck size={16} strokeWidth={1.5} />
                   <span>
-                    {isHindi ? 'बचाव नियम' : isIndia ? 'Bachav niyam' : 'Survival rule'}
+                    {isHindi ? 'बचने का तरीका' : isIndia ? 'Bachne ka tarika' : 'Survival rule'}
                   </span>
                 </div>
 
@@ -395,9 +395,9 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
                 <div className="shorts-comment-cta">
                   <strong>
                     {isHindi
-                      ? 'कमेंट में बताएँ'
+                      ? 'कमेंट में बताओ'
                       : isHinglish
-                        ? 'Comment mein batayein'
+                        ? 'Comment mein batao'
                         : 'Comment below'}
                   </strong>
                   <p>

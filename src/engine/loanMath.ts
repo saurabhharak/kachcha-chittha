@@ -62,8 +62,8 @@ export function evaluateLoanOption(
       const baseLabel = hasCashDiscountBase
         ? t(
             lang,
-            'असली कैश कीमत (छूट के बाद)',
-            'Asli Cash Price (Discount ke baad)',
+            'छूट के बाद कैश कीमत',
+            'Discount ke baad cash price',
             'Cash Price (After Discount)'
           )
         : undefined
@@ -102,14 +102,14 @@ export function evaluateLoanOption(
           {
             label:
               baseLabel ??
-              t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Loan Amount)', 'Principal Borrowed'),
+              t(lang, 'असली लोन की रकम', 'Asli loan amount', 'Principal Borrowed'),
             value: effectivePrincipal,
           },
           {
             label: t(
               lang,
-              `ब्याज (${monthsPaid} माह तक)`,
-              `Byaaj (${monthsPaid} mahine tak)`,
+              `ब्याज (${monthsPaid} महीने का)`,
+              `Byaaj (${monthsPaid} mahine ka)`,
               `Interest (${monthsPaid} mo before payoff)`
             ),
             value: roundedInterest,
@@ -120,7 +120,7 @@ export function evaluateLoanOption(
             label: t(
               lang,
               `प्रोसेसिंग फीस (${s.originationFeePct}%)`,
-              `Processing Fee (${s.originationFeePct}%)`,
+              `Processing fee (${s.originationFeePct}%)`,
               `Upfront Origination Fee (${s.originationFeePct}%)`
             ),
             value: originationFee,
@@ -129,21 +129,21 @@ export function evaluateLoanOption(
         }
         if (flatUpfrontAddon > 0) {
           breakdownLines.push({
-            label: t(lang, 'जबरन जुड़ा बीमा चार्ज', 'Jabran Loan Insurance', 'Mandatory Bundled Insurance'),
+            label: t(lang, 'ज़बरदस्ती जोड़ा गया बीमा', 'Zabardasti joda gaya insurance', 'Mandatory Bundled Insurance'),
             value: flatUpfrontAddon,
             highlight: true,
           })
         }
         if (totalPenalty > 0) {
           breakdownLines.push({
-            label: t(lang, 'फोरक्लोज़र / जल्दी बंद पेनल्टी', 'Foreclosure / Early Close Penalty', 'Early Payoff Penalty'),
+            label: t(lang, 'लोन जल्दी बंद करने का चार्ज', 'Loan jaldi band karne ka charge', 'Early Payoff Penalty'),
             value: totalPenalty,
             highlight: true,
           })
         }
         if (addonTotal > 0) {
           breakdownLines.push({
-            label: t(lang, 'मासिक ऐड-ऑन चार्ज', 'Monthly Add-On Charges', 'Add-On Protection Fees'),
+            label: t(lang, 'हर महीने का फालतू चार्ज', 'Har mahine ka faltu charge', 'Add-On Protection Fees'),
             value: addonTotal,
             highlight: true,
           })
@@ -170,14 +170,14 @@ export function evaluateLoanOption(
         {
           label:
             baseLabel ??
-            t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Principal)', 'Principal Borrowed'),
+            t(lang, 'असली लोन की रकम', 'Asli loan amount', 'Principal Borrowed'),
           value: effectivePrincipal,
         },
         {
           label: t(
             lang,
-            `कुल ब्याज (${s.termMonths} माह @ ${s.apr}%)`,
-            `Kul Byaaj (${s.termMonths} mo @ ${s.apr}%)`,
+            `टोटल ब्याज (${s.termMonths} महीने @ ${s.apr}%)`,
+            `Total byaaj (${s.termMonths} mahine @ ${s.apr}%)`,
             `Total Interest (${s.termMonths} mo @ ${s.apr}%)`
           ),
           value: totalInterest,
@@ -188,7 +188,7 @@ export function evaluateLoanOption(
           label: t(
             lang,
             `प्रोसेसिंग फीस (${s.originationFeePct}%)`,
-            `Processing Fee (${s.originationFeePct}%)`,
+            `Processing fee (${s.originationFeePct}%)`,
             `Upfront Origination Fee (${s.originationFeePct}%)`
           ),
           value: originationFee,
@@ -197,7 +197,7 @@ export function evaluateLoanOption(
       }
       if (flatUpfrontAddon > 0) {
         breakdownLines.push({
-          label: t(lang, 'जबरन लोन बीमा', 'Jabran Loan Insurance', 'Mandatory Bundled Insurance'),
+          label: t(lang, 'ज़बरदस्ती जोड़ा गया बीमा', 'Zabardasti joda gaya insurance', 'Mandatory Bundled Insurance'),
           value: flatUpfrontAddon,
           highlight: true,
         })
@@ -206,8 +206,8 @@ export function evaluateLoanOption(
         breakdownLines.push({
           label: t(
             lang,
-            `मासिक ऐड-ऑन चार्ज (${s.termMonths} माह)`,
-            `Monthly Add-On Fees (${s.termMonths} mo)`,
+            `हर महीने का फालतू चार्ज (${s.termMonths} महीने)`,
+            `Har mahine ka faltu charge (${s.termMonths} mahine)`,
             `Junk Add-On Fees (${s.termMonths} mo)`
           ),
           value: totalAddon,
@@ -235,12 +235,12 @@ export function evaluateLoanOption(
       const monthlyEmi = Math.round((principal + totalInterest) / s.termMonths)
 
       const breakdownLines: ComputedLoanMetrics['breakdownLines'] = [
-        { label: t(lang, 'मूलधन (बाइक लोन)', 'Mool Dhan (Bike Loan)', 'Principal Borrowed'), value: principal },
+        { label: t(lang, 'बाइक लोन की रकम', 'Bike loan amount', 'Principal Borrowed'), value: principal },
         {
           label: t(
             lang,
-            `Flat ब्याज (${s.flatAnnualRate}% × ${years} साल पूरे मूलधन पर!)`,
-            `Flat Byaaj (${s.flatAnnualRate}% × ${years} yrs full amount pe!)`,
+            `Flat ब्याज (${s.flatAnnualRate}% × ${years} साल पूरी रकम पर)`,
+            `Flat byaaj (${s.flatAnnualRate}% × ${years} saal poori rakam pe)`,
             `Flat Interest (${s.flatAnnualRate}% × ${years} yrs on full amount!)`
           ),
           value: totalInterest,
@@ -249,7 +249,7 @@ export function evaluateLoanOption(
       ]
       if (processingFee > 0) {
         breakdownLines.push({
-          label: t(lang, 'फाइल और प्रोसेसिंग चार्ज', 'File & Processing Charge', 'Processing & File Charges'),
+          label: t(lang, 'फाइल और प्रोसेसिंग चार्ज', 'File aur processing charge', 'Processing & File Charges'),
           value: processingFee,
           highlight: true,
         })
@@ -288,18 +288,18 @@ export function evaluateLoanOption(
 
       return {
         principal: cashPrice,
-        effectiveBaseLabel: t(lang, 'असली कैश कीमत (छूट के बाद)', 'Asli Cash Price (Discount ke baad)', 'Cash Price (After Discount)'),
+        effectiveBaseLabel: t(lang, 'छूट के बाद कैश कीमत', 'Discount ke baad cash price', 'Cash Price (After Discount)'),
         headlineMonthlyPayment: monthlyHeadline,
         totalRepaid: actualCashOutflow,
         totalProfit: totalHiddenExtra,
         effectiveTotalMultiplier: actualCashOutflow / cashPrice,
         breakdownLines: [
           {
-            label: t(lang, 'असली कैश कीमत (छूट के बाद)', 'Asli Cash Price (After Discount)', 'Cash Price (After Discount)'),
+            label: t(lang, 'छूट के बाद कैश कीमत', 'Discount ke baad cash price', 'Cash Price (After Discount)'),
             value: cashPrice,
           },
           {
-            label: t(lang, 'खोया हुआ कैश डिस्काउंट', 'Khoya Hua Cash Discount', 'Forfeited Cash Discount'),
+            label: t(lang, 'कैश डिस्काउंट जो हाथ से गया', 'Cash discount jo haath se gaya', 'Forfeited Cash Discount'),
             value: s.lostCashDiscount,
             highlight: true,
           },
@@ -307,7 +307,7 @@ export function evaluateLoanOption(
             label: t(
               lang,
               `प्रोसेसिंग फीस + ${s.gstPct}% GST`,
-              `Processing Fee + ${s.gstPct}% GST`,
+              `Processing fee + ${s.gstPct}% GST`,
               `Processing Fee + ${s.gstPct}% GST`
             ),
             value: feePlusGst,
@@ -316,8 +316,8 @@ export function evaluateLoanOption(
           {
             label: t(
               lang,
-              `अंदरूनी ब्याज पर ${s.gstPct}% GST`,
-              `Built-in Byaaj par ${s.gstPct}% GST`,
+              `छुपे ब्याज पर ${s.gstPct}% GST`,
+              `Chhupe byaaj pe ${s.gstPct}% GST`,
               `${s.gstPct}% GST on Built-in Interest`
             ),
             value: gstOnInterest,
@@ -340,21 +340,21 @@ export function evaluateLoanOption(
 
       return {
         principal: cashDisbursed,
-        effectiveBaseLabel: t(lang, 'खाते में आए (असली कैश)', 'Haath Mein Aaye (Cash Disbursed)', 'Cash Received in Hand'),
+        effectiveBaseLabel: t(lang, 'खाते में आए पैसे', 'Account mein aaye paise', 'Cash Received in Hand'),
         headlineMonthlyPayment: s.rolloverFeePerWeek,
         totalRepaid,
         totalProfit,
         effectiveTotalMultiplier: totalRepaid / cashDisbursed,
         breakdownLines: [
           {
-            label: t(lang, 'खाते में आए (असली कैश)', 'Haath Mein Aaye (Cash Received)', 'Actual Cash Disbursed'),
+            label: t(lang, 'खाते में आए पैसे', 'Account mein aaye paise', 'Actual Cash Disbursed'),
             value: cashDisbursed,
           },
           {
             label: t(
               lang,
-              `पहले काटी गई फीस (${s.upfrontDeductionPct}%)`,
-              `Upfront Kati Fee (${s.upfrontDeductionPct}%)`,
+              `पहले ही काटी गई फीस (${s.upfrontDeductionPct}%)`,
+              `Pehle hi kati fee (${s.upfrontDeductionPct}%)`,
               `Upfront Deducted Fee (${s.upfrontDeductionPct}%)`
             ),
             value: upfrontCut,
@@ -363,8 +363,8 @@ export function evaluateLoanOption(
           {
             label: t(
               lang,
-              `${s.rolloverWeeks} हफ़्ते रोलओवर और लेट पेनल्टी`,
-              `${s.rolloverWeeks} Hafte Rollover & Late Penalty`,
+              `${s.rolloverWeeks} हफ़्ते की लेट फीस और पेनल्टी`,
+              `${s.rolloverWeeks} hafte ki late fee aur penalty`,
               `${s.rolloverWeeks} Weeks Rollover & Late Penalties`
             ),
             value: rolloverTotal,
@@ -386,12 +386,12 @@ export function evaluateLoanOption(
         totalProfit: totalInterest,
         effectiveTotalMultiplier: totalRepaid / principal,
         breakdownLines: [
-          { label: t(lang, 'मूलधन (उधार राशि)', 'Mool Dhan (Principal)', 'Principal Borrowed'), value: principal },
+          { label: t(lang, 'उधार ली गई रकम', 'Udhaar li gayi rakam', 'Principal Borrowed'), value: principal },
           {
             label: t(
               lang,
-              `${s.monthlyRatePct}%/माह (= ${s.monthlyRatePct * 12}%/साल!) × ${s.termMonths} माह`,
-              `${s.monthlyRatePct}%/mo (= ${s.monthlyRatePct * 12}%/yr!) × ${s.termMonths} mo`,
+              `${s.monthlyRatePct}% महीना (= ${s.monthlyRatePct * 12}% सालाना) × ${s.termMonths} महीने`,
+              `${s.monthlyRatePct}% mahina (= ${s.monthlyRatePct * 12}% saalana) × ${s.termMonths} mahine`,
               `${s.monthlyRatePct}%/mo (= ${s.monthlyRatePct * 12}%/yr!) × ${s.termMonths} mo`
             ),
             value: totalInterest,
@@ -415,17 +415,17 @@ export function evaluateLoanOption(
         totalProfit,
         effectiveTotalMultiplier: totalRepaid / principal,
         breakdownLines: [
-          { label: t(lang, 'शॉपिंग बिल राशि', 'Shopping Bill Amount', 'Shopping Bill'), value: principal },
+          { label: t(lang, 'शॉपिंग का बिल', 'Shopping ka bill', 'Shopping Bill'), value: principal },
           {
-            label: t(lang, 'लेट फीस + ऑटो-डेबिट बाउंस चार्ज', 'Late Fee + Auto-Debit Bounce Charge', 'Flat Late Fees + Bounce Charges'),
+            label: t(lang, 'लेट फीस + बैंक बाउंस चार्ज', 'Late fee + bank bounce charge', 'Flat Late Fees + Bounce Charges'),
             value: s.lateFeeFlat,
             highlight: true,
           },
           {
             label: t(
               lang,
-              `पेनल्टी ब्याज (${s.penaltyApr}% APR, ${s.overdueMonths} माह)`,
-              `Penalty Byaaj (${s.penaltyApr}% APR, ${s.overdueMonths} mo)`,
+              `पेनल्टी ब्याज (${s.penaltyApr}% सालाना, ${s.overdueMonths} महीने)`,
+              `Penalty byaaj (${s.penaltyApr}% saalana, ${s.overdueMonths} mahine)`,
               `Penalty Interest (${s.penaltyApr}% APR, ${s.overdueMonths} mo)`
             ),
             value: interest,
@@ -449,20 +449,20 @@ export function evaluateLoanOption(
         effectiveTotalMultiplier: totalRepaid / principal,
         breakdownLines: [
           {
-            label: t(lang, 'गोल्ड लोन मूलधन (अंत में एक साथ बाकी!)', 'Gold Loan Principal (Full Due at End!)', 'Gold Loan Principal (Due in Full!)'),
+            label: t(lang, 'गोल्ड लोन की रकम (साल के अंत में पूरी देनी है)', 'Gold loan amount (saal ke end mein poora dena hai)', 'Gold Loan Principal (Due in Full!)'),
             value: principal,
           },
           {
             label: t(
               lang,
-              `सिर्फ ब्याज (${s.termMonths} माह @ ${s.apr}%)`,
-              `Sirf Byaaj (${s.termMonths} mo @ ${s.apr}%)`,
+              `सिर्फ ब्याज (${s.termMonths} महीने @ ${s.apr}%)`,
+              `Sirf byaaj (${s.termMonths} mahine @ ${s.apr}%)`,
               `Interest-Only (${s.termMonths} mo @ ${s.apr}%)`
             ),
             value: totalInterest,
           },
           {
-            label: t(lang, 'रिन्यूअल / नीलामी पेनल्टी फीस', 'Renewal / Auction Penalty Fee', 'Renewal / Penal Auction Fee'),
+            label: t(lang, 'लोन आगे बढ़ाने / नीलामी रोकने की फीस', 'Loan renew / auction rokne ki fee', 'Renewal / Penal Auction Fee'),
             value: s.renewalOrAuctionFee,
             highlight: true,
           },
@@ -615,14 +615,14 @@ export function evaluateLoanOption(
 
       const breakdownLines: ComputedLoanMetrics['breakdownLines'] = [
         {
-          label: t(lang, 'शुरुआती कार्ड बिल', 'Initial Card Bill', 'Initial Card Balance'),
+          label: t(lang, 'शुरुआती कार्ड बिल', 'Shuruati card bill', 'Initial Card Balance'),
           value: principalPaid,
         },
         {
           label: t(
             lang,
-            `चक्रवृद्धि ब्याज (${monthsElapsed} माह / ~${yrsText} साल @ ${s.apr}%)`,
-            `Compounded Byaaj (${monthsElapsed} mo / ~${yrsText} yrs @ ${s.apr}%)`,
+            `ब्याज पर ब्याज (${monthsElapsed} महीने / ~${yrsText} साल @ ${s.apr}%)`,
+            `Byaaj pe byaaj (${monthsElapsed} mahine / ~${yrsText} saal @ ${s.apr}%)`,
             `Compounded Interest (${monthsElapsed} mo / ~${yrsText} yrs @ ${s.apr}%)`
           ),
           value: roundedInterest,
@@ -633,8 +633,8 @@ export function evaluateLoanOption(
         breakdownLines.push({
           label: t(
             lang,
-            `ब्याज पर ${gstPct}% GST (RBI नियमानुसार गैर-चक्रवृद्धि)`,
-            `Byaaj par ${gstPct}% GST (Non-compounded)`,
+            `ब्याज पर ${gstPct}% GST`,
+            `Byaaj pe ${gstPct}% GST`,
             `${gstPct}% GST on Finance Charges`
           ),
           value: roundedGst,

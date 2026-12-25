@@ -127,10 +127,10 @@ export const DeskCalculator: React.FC<DeskCalculatorProps> = ({ lang, onClose })
         : 'LOAN-CALC 3000'
   const note =
     lang === 'hi'
-      ? 'बॉस की सलाह: पहले नज़र से जाल पहचानो—असली खिलाड़ी को हर बार कैलकुलेटर नहीं लगता!'
+      ? 'बॉस की टिप: पहले अंदाज़े से जाल पकड़ो—हर बार कैलकुलेटर की ज़रूरत नहीं पड़ती'
       : lang === 'hinglish'
-        ? 'Boss tip: Pehle nazar se trap pehchano—asli khiladi ko har baar calculator nahi lagta!'
-        : 'Boss tip: Try eyeballing the trap first—real sharks don’t always need a calculator!'
+        ? 'Boss ki tip: Pehle andaze se trap pakdo—har baar calculator nahi lagta'
+        : 'Boss tip: Try spotting the pattern before reaching for the calculator'
 
   const keys = [
     ['7', '8', '9', '/'],

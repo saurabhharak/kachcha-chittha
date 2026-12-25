@@ -354,7 +354,7 @@ export const App: React.FC = () => {
               <div className="preview-slip-head">
                 <div className="preview-slip-meta">
                   <span className="preview-case-num">
-                    {isHindi ? 'केस 01 · झलक' : 'Case 01 · Preview'}
+                    {isHindi ? 'केस 01 · सैंपल' : 'Case 01 · Preview'}
                   </span>
                   <span className="preview-concept">{heroPreview.scenario.conceptTag}</span>
                 </div>
@@ -604,13 +604,13 @@ export const App: React.FC = () => {
                     {lastDecision.hitMaxProfit ? (
                       isHindi ? (
                         <>
-                          {formatMoney(currentScenario.amountNeeded, pack.currency)} के केस पर{' '}
-                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> का मुनाफ़ा
+                          {formatMoney(currentScenario.amountNeeded, pack.currency)} के लोन पर{' '}
+                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> एक्स्ट्रा कमाए
                         </>
                       ) : isHinglish ? (
                         <>
-                          {formatMoney(currentScenario.amountNeeded, pack.currency)} ke case par{' '}
-                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> ka munafa
+                          {formatMoney(currentScenario.amountNeeded, pack.currency)} ke loan par{' '}
+                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> extra kamaye
                         </>
                       ) : (
                         <>
@@ -620,15 +620,15 @@ export const App: React.FC = () => {
                       )
                     ) : isHindi ? (
                       <>
-                        आपको <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> मिले, जबकि ऑफर{' '}
-                        <strong>{bestForCurrent.option.code}</strong> से{' '}
-                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> बनते
+                        आपको <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> मिले, पर ऑफर{' '}
+                        <strong>{bestForCurrent.option.code}</strong> में{' '}
+                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> की कमाई थी
                       </>
                     ) : isHinglish ? (
                       <>
-                        Aapko <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> mile, jabki Offer{' '}
-                        <strong>{bestForCurrent.option.code}</strong> se{' '}
-                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> bante
+                        Aapko <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> mile, par Offer{' '}
+                        <strong>{bestForCurrent.option.code}</strong> mein{' '}
+                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> ki kamai thi
                       </>
                     ) : (
                       <>

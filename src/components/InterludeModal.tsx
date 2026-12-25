@@ -29,15 +29,15 @@ export const InterludeModal: React.FC<InterludeModalProps> = ({
 
   const bannerText =
     lang === 'hi'
-      ? 'मैनेजर की पर्ची'
+      ? 'बॉस का मैसेज'
       : lang === 'hinglish'
-        ? 'Manager ka memo'
+        ? 'Boss ka message'
         : 'Office memo'
   const ctaText =
     lang === 'hi'
-      ? 'काउंटर पर वापस चलें'
+      ? 'वापस काउंटर पर चलें'
       : lang === 'hinglish'
-        ? 'Counter par wapas chalein'
+        ? 'Wapas counter par chalo'
         : 'Back to the counter'
 
   return (

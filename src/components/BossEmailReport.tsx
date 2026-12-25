@@ -33,66 +33,66 @@ function getRankInfo(
   if (lang === 'hi') {
     if (trapAccuracyPct >= 90) {
       return {
-        title: 'पक्के बही-खाता उस्ताद',
-        subject: 'ड्यूटी समीक्षा: आपने लगभग हर लोन जाल सही पहचाना',
+        title: 'पक्के हिसाब-किताब उस्ताद',
+        subject: 'आज का हिसाब: आपने लगभग हर लोन का जाल पकड़ लिया',
         bossVerdict:
-          'आपने Flat Rate, No-Cost EMI, Minimum Due और छुपे चार्जेज़ का लगभग हर जाल पकड़ लिया। अब असल ज़िंदगी में खुद और परिवार को इन सभी जालों से बचाएँ।',
+          'कमाल कर दिया! आपने Flat Rate, No-Cost EMI, Minimum Due और छुपे चार्जेज़ का लगभग हर जाल सही पहचाना। अब असल ज़िंदगी में खुद को और घरवालों को भी इन जालों से बचाना।',
       }
     }
     if (trapAccuracyPct >= 70) {
       return {
-        title: 'तेज़-तर्रार लोन अफसर',
-        subject: 'ड्यूटी समीक्षा: ज़्यादातर बड़े जाल सही पहचाने',
+        title: 'समझदार लोन अफसर',
+        subject: 'आज का हिसाब: ज़्यादातर बड़े जाल सही पहचाने',
         bossVerdict:
-          'काफ़ी मजबूत प्रदर्शन रहा। आपने ज़्यादातर बड़े जाल पहचान लिए, बस एक-दो केस में ग्राहकों के पक्ष में फैसला गया। नीचे पूरा बही-खाता देखें।',
+          'काफ़ी बढ़िया खेले! आपने ज़्यादातर बड़े जाल पकड़ लिए, बस 1-2 जगह ग्राहक को सस्ता लोन दे दिया। नीचे पूरा हिसाब देखें।',
       }
     }
     if (trapAccuracyPct >= 40) {
       return {
-        title: 'जूनियर काउंटर क्लर्क',
-        subject: 'ड्यूटी समीक्षा: कई बड़े मुनाफ़े हाथ से निकल गए',
+        title: 'नए काउंटर क्लर्क',
+        subject: 'आज का हिसाब: कई बड़ी कमाई वाले ऑफर छूट गए',
         bossVerdict:
-          'कुछ चमकते हुए कम % ऑफर ने आपको भी चकमा दे दिया। नीचे पूरा बही-खाता देखकर हर केस का असली अंतर समझ लें।',
+          'दिखने में सस्ते लगने वाले कुछ ऑफर्स ने आपको भी चकमा दे दिया। नीचे पूरा हिसाब देखकर समझ लें कि असली खेल कहाँ था।',
       }
     }
     return {
-      title: 'ईमानदार ग्राहक-मित्र',
-      subject: 'ड्यूटी समीक्षा: आपने ग्राहकों को सबसे सस्ते लोन दे दिए',
+      title: 'ग्राहकों के सच्चे दोस्त',
+      subject: 'आज का हिसाब: आपने ग्राहकों को सबसे सस्ते लोन दे दिए',
       bossVerdict:
-        'आपने ग्राहकों का भला किया और झटपट फाइनेंस का मुनाफ़ा कम कर दिया। असल ज़िंदगी के लिए नीचे दिए 10 बचाव नियम ज़रूर पढ़ें।',
+        'आपने ग्राहकों का पैसा बचाया और झटपट फाइनेंस की कमाई कम कर दी। असल ज़िंदगी में खुद को ठगी से बचाने के लिए नीचे दिए 10 आसान तरीके ज़रूर पढ़ें।',
     }
   }
 
   if (lang === 'hinglish') {
     if (trapAccuracyPct >= 90) {
       return {
-        title: 'Pakke Bahi-Khaata Ustaad',
-        subject: 'Duty review: Aapne lagbhag har loan trap sahi pehchana',
+        title: 'Pakke Hisaab-Kitaab Ustaad',
+        subject: 'Aaj ka hisaab: Aapne lagbhag har loan trap pakad liya',
         bossVerdict:
-          'Aapne Flat Rate, No-Cost EMI, Minimum Due aur hidden charges ka har jaal pakad liya. Ab real life mein khud aur family ko in sabse bachayein.',
+          'Kamaal kar diya! Aapne Flat Rate, No-Cost EMI, Minimum Due aur chhupe charges ka har jaal pehchan liya. Ab real life mein khud ko aur gharwalon ko bhi inse bachana.',
       }
     }
     if (trapAccuracyPct >= 70) {
       return {
-        title: 'Tez-Tarrar Loan Officer',
-        subject: 'Duty review: Zyadatar bade traps sahi pehchane',
+        title: 'Samajhdaar Loan Officer',
+        subject: 'Aaj ka hisaab: Zyadatar bade traps sahi pakde',
         bossVerdict:
-          'Kaafi accha performance raha. Bas 1-2 jagah customers ke favour mein faisla gaya. Neeche pura bahi-khaata dekhein.',
+          'Kaafi badhiya khele! Bas 1-2 jagah customers ko sasta loan de diya. Neeche pura hisaab dekho.',
       }
     }
     if (trapAccuracyPct >= 40) {
       return {
-        title: 'Junior Counter Clerk',
-        subject: 'Duty review: Kayi bade munafe haath se nikal gaye',
+        title: 'Naye Counter Clerk',
+        subject: 'Aaj ka hisaab: Kayi badi kamai wale offers chhoot gaye',
         bossVerdict:
-          'Kuch low-% headline rates ne aapko bhi chakma de diya. Neeche pura hisaab dekhkar har trap samajh lein.',
+          'Dikhne mein saste lagne wale kuch offers ne aapko bhi chakma de diya. Neeche pura hisaab dekhkar har trap samajh lo.',
       }
     }
     return {
-      title: 'Imaandar Grahak-Mitra',
-      subject: 'Duty review: Aapne customers ko sabse saste loan de diye',
+      title: 'Customers Ke Sacche Dost',
+      subject: 'Aaj ka hisaab: Aapne customers ko sabse saste loan de diye',
       bossVerdict:
-        'Aapne customers ka bhala kiya aur Jhatpat Finance ka munafa kam kar diya. Real life ke liye neeche 10 bachav niyam zaroor padhein.',
+        'Aapne customers ka paisa bachaya aur Jhatpat Finance ki kamai kam kar di. Real life ke liye neeche diye 10 aasaan tarike zaroor padho.',
     }
   }
 
@@ -151,9 +151,9 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
   const shareUrl =
     typeof window !== 'undefined' ? window.location.origin + window.location.pathname : ''
   const shareText = isHindi
-    ? `${pack.brandName} × ${pack.shopName}\nमैंने ${decisions.length} में से ${optimalHits} भारतीय लोन जाल सही पहचाने (${trapAccuracyPct}%)।\nरैंक: ${rank.title}\nआप भी खेलकर देखें: ${shareUrl}`
+    ? `${pack.brandName} × ${pack.shopName}\nमैंने ${decisions.length} में से ${optimalHits} लोन के जाल सही पकड़े (${trapAccuracyPct}%)।\nलेवल: ${rank.title}\nआप भी खेलकर देखें: ${shareUrl}`
     : isHinglish
-      ? `${pack.brandName} × ${pack.shopName}\nMaine ${decisions.length} mein se ${optimalHits} Indian loan traps sahi pakde (${trapAccuracyPct}%).\nRank: ${rank.title}\nAap bhi khelkar dekhein: ${shareUrl}`
+      ? `${pack.brandName} × ${pack.shopName}\nMaine ${decisions.length} mein se ${optimalHits} loan traps sahi pakde (${trapAccuracyPct}%).\nLevel: ${rank.title}\nAap bhi khel kar dekho: ${shareUrl}`
       : `${pack.brandName} × ${pack.shopName}\nI identified ${optimalHits}/${decisions.length} loan traps (${trapAccuracyPct}%).\nRank: ${rank.title}\nPlay here: ${shareUrl}`
 
   const handleShareScore = async () => {
@@ -225,13 +225,13 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
         {/* Memo metadata */}
         <div className="email-meta">
           <div className="email-meta-row">
-            <span className="meta-label">{isHindi ? 'प्रेषक' : 'From'}</span>
+            <span className="meta-label">{isHindi ? 'भेजने वाला' : isHinglish ? 'From' : 'From'}</span>
             <span>
               <strong>{pack.bossName}</strong> · {pack.bossEmail}
             </span>
           </div>
           <div className="email-meta-row">
-            <span className="meta-label">{isHindi ? 'विषय' : 'Subject'}</span>
+            <span className="meta-label">{isHindi ? 'मुद्दा' : isHinglish ? 'Topic' : 'Subject'}</span>
             <strong className="email-subject">{rank.subject}</strong>
           </div>
         </div>
@@ -240,7 +240,7 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
         <div className="report-kpis">
           <div className="kpi-card kpi-primary">
             <div className="kpi-label">
-              {isHindi ? 'सही जाल पहचाने' : isHinglish ? 'Traps identified' : 'Traps identified'}
+              {isHindi ? 'सही जाल पकड़े' : isHinglish ? 'Sahi traps pakde' : 'Traps identified'}
             </div>
             <div className="kpi-big">
               {optimalHits} / {decisions.length}
@@ -248,14 +248,14 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
             <div className="kpi-sub">
               {trapAccuracyPct}% ·{' '}
               {isHindi
-                ? `कुल मुनाफ़ा ${formatMoney(totalProfit, pack.currency)} / ${formatMoney(maxPossibleProfit, pack.currency)}`
-                : `Profit ${formatMoney(totalProfit, pack.currency)} / ${formatMoney(maxPossibleProfit, pack.currency)}`}
+                ? `एक्स्ट्रा वसूली ${formatMoney(totalProfit, pack.currency)} / ${formatMoney(maxPossibleProfit, pack.currency)}`
+                : `Extra ${formatMoney(totalProfit, pack.currency)} / ${formatMoney(maxPossibleProfit, pack.currency)}`}
             </div>
           </div>
 
           <div className="kpi-card">
             <div className="kpi-label">
-              {isHindi ? 'रैंक' : isHinglish ? 'Rank' : 'Rank'}
+              {isHindi ? 'आपका लेवल' : isHinglish ? 'Aapka level' : 'Rank'}
             </div>
             <div className="kpi-rank">
               <Award size={18} strokeWidth={1.5} />
@@ -263,9 +263,9 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
             </div>
             <div className="kpi-sub">
               {isHindi
-                ? `${decisions.length} में से ${optimalHits} केस में सबसे ज़्यादा मुनाफ़ा चुना`
+                ? `${decisions.length} में से ${optimalHits} बार सबसे ज़्यादा कमाई वाला ऑफर चुना`
                 : isHinglish
-                  ? `${decisions.length} mein se ${optimalHits} cases mein max munafa chuna`
+                  ? `${decisions.length} mein se ${optimalHits} baar sabse zyada kamai wala offer chuna`
                   : `${optimalHits} of ${decisions.length} highest-profit deals chosen`}
             </div>
           </div>
@@ -285,9 +285,9 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
             </div>
             <div className="kpi-sub">
               {isHindi
-                ? `कुल कर्ज़ बाँटा: ${formatMoney(totalBorrowed, pack.currency)}`
+                ? `टोटल लोन दिया: ${formatMoney(totalBorrowed, pack.currency)}`
                 : isHinglish
-                  ? `Total karz baanta: ${formatMoney(totalBorrowed, pack.currency)}`
+                  ? `Total loan diya: ${formatMoney(totalBorrowed, pack.currency)}`
                   : `Lent ${formatMoney(totalBorrowed, pack.currency)} across ${decisions.length} borrowers`}
             </div>
           </div>
@@ -306,8 +306,8 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
           </h2>
           <div className="mobile-swipe-hint">
             {isHindi
-              ? 'पूरा मुनाफ़ा देखने के लिए तालिका बाएँ-दाएँ स्वाइप करें'
-              : 'Swipe table horizontally to see full profit columns'}
+              ? 'पूरा हिसाब देखने के लिए टेबल को साइड में खिसकाएँ'
+              : 'Pura hisaab dekhne ke liye table ko side mein swipe karo'}
           </div>
           <div className="ledger-table-wrap">
             <table className="ledger-table">
@@ -315,10 +315,10 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
                 <tr>
                   <th>#</th>
                   <th>{isHindi ? 'ग्राहक और लोन' : 'Customer & loan'}</th>
-                  <th>{isHindi ? 'जाल का प्रकार' : 'Trap concept'}</th>
-                  <th>{isHindi ? 'आपका ऑफर' : 'Your deal'}</th>
-                  <th className="num-col">{isHindi ? 'मुनाफ़ा' : 'Profit'}</th>
-                  <th className="num-col">{isHindi ? 'अधिकतम मुनाफ़ा' : 'Max profit'}</th>
+                  <th>{isHindi ? 'असली जाल' : 'Asli trap'}</th>
+                  <th>{isHindi ? 'आपका चुना ऑफर' : 'Aapka offer'}</th>
+                  <th className="num-col">{isHindi ? 'एक्स्ट्रा मिले' : 'Extra mile'}</th>
+                  <th className="num-col">{isHindi ? 'सबसे ज़्यादा मिलते' : 'Max milte'}</th>
                 </tr>
               </thead>
               <tbody>

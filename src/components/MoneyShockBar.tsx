@@ -29,16 +29,16 @@ export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
   const extraRatePct = Math.round((profit / Math.max(1, principal)) * 100)
 
   const defaultBaseLbl =
-    lang === 'hi' ? 'लोन लिया (मूलधन)' : lang === 'hinglish' ? 'Loan liya (mool dhan)' : 'Borrowed'
+    lang === 'hi' ? 'असली लोन की रकम' : lang === 'hinglish' ? 'Asli loan amount' : 'Borrowed'
   const totalLbl =
-    lang === 'hi' ? 'कुल वापसी' : lang === 'hinglish' ? 'Kul wapsi' : 'Total repaid'
+    lang === 'hi' ? 'टोटल चुकाया' : lang === 'hinglish' ? 'Total chukaya' : 'Total repaid'
   const barBaseLbl =
-    lang === 'hi' ? 'मूलधन' : lang === 'hinglish' ? 'Mool dhan' : 'Principal'
+    lang === 'hi' ? 'असली रकम' : lang === 'hinglish' ? 'Asli rakam' : 'Principal'
   const extraCalloutLbl =
     lang === 'hi'
-      ? 'ब्याज और फीस (एक्स्ट्रा)'
+      ? 'ऊपर से एक्स्ट्रा गया (ब्याज + फीस)'
       : lang === 'hinglish'
-        ? 'Byaaj aur fees (extra)'
+        ? 'Upar se extra gaya (byaaj + fees)'
         : 'Extra interest & fees'
 
   return (
