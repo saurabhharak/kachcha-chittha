@@ -27,17 +27,17 @@ export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
   const extraRatePct = Math.round((profit / Math.max(1, principal)) * 100)
 
   const defaultBaseLbl =
-    lang === 'hi' ? 'लोन लिया (असली)' : lang === 'hinglish' ? 'Loan Liya (Asli)' : 'Borrowed'
+    lang === 'hi' ? 'लोन लिया (मूलधन)' : lang === 'hinglish' ? 'Loan liya (mool dhan)' : 'Borrowed'
   const totalLbl =
-    lang === 'hi' ? 'कुल वापसी' : lang === 'hinglish' ? 'Kul Wapsi' : 'Total Repaid'
+    lang === 'hi' ? 'कुल वापसी' : lang === 'hinglish' ? 'Kul wapsi' : 'Total repaid'
   const barBaseLbl =
-    lang === 'hi' ? 'मूलधन' : lang === 'hinglish' ? 'Mool Dhan' : 'Principal'
+    lang === 'hi' ? 'मूलधन' : lang === 'hinglish' ? 'Mool dhan' : 'Principal'
   const extraCalloutLbl =
     lang === 'hi'
-      ? 'ग्राहक की जेब से एक्स्ट्रा गया:'
+      ? 'ब्याज और फीस (एक्स्ट्रा)'
       : lang === 'hinglish'
-        ? 'Customer Ki Jeb Se Extra Gaya:'
-        : 'Extra Paid in Interest & Fees:'
+        ? 'Byaaj aur fees (extra)'
+        : 'Extra interest & fees'
 
   return (
     <div className={`shock-bar-card ${compact ? 'shock-compact' : ''}`}>
@@ -55,24 +55,27 @@ export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
         </div>
       </div>
 
-      {/* Visual magnitude bar */}
+      {/* Quiet two-tone stacked comparison bar: neutral ink base + vermilion extra */}
       <div
         className="shock-track"
         role="img"
-        aria-label={`${barBaseLbl} ${principalPct}%, Extra Cost ${extraPct}%`}
+        aria-label={`${barBaseLbl} ${principalPct}%, ${extraCalloutLbl} ${extraPct}%`}
       >
         <div className="shock-fill-base" style={{ width: `${principalPct}%` }}>
           {principalPct >= 28 && <span>{barBaseLbl}</span>}
         </div>
         <div className="shock-fill-extra" style={{ width: `${extraPct}%` }}>
-          {extraPct >= 14 && <span className="shock-pct-pill">+{extraRatePct}%</span>}
+          {extraPct >= 14 && <span>+{extraRatePct}%</span>}
         </div>
       </div>
 
       <div className="shock-extra-callout">
-        <span>{extraCalloutLbl}</span>
+        <span className="shock-legend-item">
+          <span className="shock-dot-extra" aria-hidden="true" />
+          {extraCalloutLbl}
+        </span>
         <strong>
-          +{formatMoney(profit, currency)} ({extraRatePct}%)
+          +{formatMoney(profit, currency)} (+{extraRatePct}%)
         </strong>
       </div>
     </div>

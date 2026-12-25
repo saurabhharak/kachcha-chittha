@@ -2,16 +2,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   Calculator,
-  CheckCircle2,
+  Check,
   Lightbulb,
   Play,
-  ShieldAlert,
+  Receipt,
+  ShieldCheck,
   Star,
   StickyNote,
-  TrendingUp,
   Volume2,
   VolumeX,
-  XCircle,
+  X,
 } from 'lucide-react'
 import { AVAILABLE_PACKS, getDefaultPack, getPackById } from './packs'
 import {
@@ -88,13 +88,12 @@ export const App: React.FC = () => {
     }, 1500)
   }
 
-  // Keep <html lang> and <title> in sync with active pack
   useEffect(() => {
     document.documentElement.lang = lang === 'hi' ? 'hi' : lang === 'hinglish' ? 'en-IN' : 'en-US'
     document.title = `${pack.brandName} × ${pack.shopName}`
   }, [lang, pack.brandName, pack.shopName])
 
-  // Secret Creator Shortcuts: Ctrl+Shift+Y or Alt+Shift+S toggles 9:16 YouTube Shorts Studio
+  // Secret Creator Shortcuts: Cmd/Ctrl+Shift+Y or Alt+Shift+S toggles 9:16 Shorts Studio
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const isCtrlShiftY = (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'y'
@@ -109,7 +108,6 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  // Auto-scroll to Result Banner on mobile/small viewports when an offer is stamped
   useEffect(() => {
     if (phase === 'round_result' && resultBannerRef.current) {
       const timer = setTimeout(() => {
@@ -142,6 +140,14 @@ export const App: React.FC = () => {
     if (!currentScenario || !selectedOption) return null
     return evaluateLoanOption(currentScenario.amountNeeded, selectedOption, lang)
   }, [currentScenario, selectedOption, lang])
+
+  // Real Episode 1 loan-slip preview data for the hero visual (zero fake/placeholder data)
+  const heroPreview = useMemo(() => {
+    const ep1 = pack.scenarios[0]
+    const trapOpt = ep1.options[1] // 0% No-Cost EMI
+    const m = evaluateLoanOption(ep1.amountNeeded, trapOpt, lang)
+    return { scenario: ep1, option: trapOpt, metrics: m }
+  }, [pack, lang])
 
   const handleSelectPack = (nextPackId: string) => {
     sound.playClick()
@@ -260,7 +266,6 @@ export const App: React.FC = () => {
     return 'suspicious'
   }, [phase, selectedOption])
 
-  // 9:16 YouTube Shorts Creator Studio Mode
   if (phase === 'shorts_studio') {
     return (
       <ShortsStudio
@@ -275,13 +280,17 @@ export const App: React.FC = () => {
     )
   }
 
-  // Title Screen (Primary CTA positioned above the fold for Mobile 390px!)
+  // Asymmetric Editorial Ledger Hero (Quiet paper chrome + real loan-slip product preview)
   if (phase === 'title') {
     return (
       <div className="title-shell" data-theme={pack.themeVariant}>
-        <div className="title-card">
-          {/* Language / Pack Switcher */}
-          <div className="pack-switcher-bar" role="group" aria-label="Language & Scenario Pack">
+        <header className="landing-nav">
+          <div className="landing-brand" onClick={handleSecretSignTap}>
+            <span className="ledger-mark-bar" aria-hidden="true" />
+            <span className="landing-brand-name">{pack.brandName}</span>
+          </div>
+
+          <div className="pack-switcher-bar" role="group" aria-label="Language">
             {AVAILABLE_PACKS.map((p) => (
               <button
                 key={p.id}
@@ -290,74 +299,122 @@ export const App: React.FC = () => {
                 className={`pack-switch-btn ${p.id === pack.id ? 'active' : ''}`}
                 onClick={() => handleSelectPack(p.id)}
               >
-                {p.family === 'india' ? '🇮🇳 ' : '🇺🇸 '}
                 {p.languageLabel}
               </button>
             ))}
           </div>
+        </header>
 
-          <div className="title-eyebrow">
-            <span className="pill-badge">{ui?.eyebrowBadge ?? 'EDUCATIONAL LOAN TRAP SIMULATOR'}</span>
-            <span className="pill-badge pill-pack">{pack.brandName}</span>
+        <main className="hero-split">
+          {/* Left column: Masthead, copy, single primary action, quiet 3-step ledger index */}
+          <div className="hero-copy-col">
+            <div className="hero-kicker" onClick={handleSecretSignTap}>
+              {ui?.shopSubBanner ?? '2 मिनट में मंज़ूरी, 2 साल की मजबूरी'}
+            </div>
+            <h1 className="hero-headline" onClick={handleSecretSignTap}>
+              {pack.shopName}
+            </h1>
+            <p className="hero-subhead">{pack.introTagline}</p>
+
+            <div className="hero-actions">
+              <button type="button" className="btn-primary-xl" onClick={startShift}>
+                <Play size={16} strokeWidth={1.5} />
+                <span>{ui?.clockInBtn ?? 'ड्यूटी शुरू करें (10 केस)'}</span>
+              </button>
+            </div>
+
+            <ol className="hero-steps-list">
+              <li>
+                <span className="step-num">01</span>
+                <div>
+                  <strong>{ui?.rule1Title}</strong>
+                  <span>{ui?.rule1Body}</span>
+                </div>
+              </li>
+              <li>
+                <span className="step-num">02</span>
+                <div>
+                  <strong>{ui?.rule2Title}</strong>
+                  <span>{ui?.rule2Body}</span>
+                </div>
+              </li>
+              <li>
+                <span className="step-num">03</span>
+                <div>
+                  <strong>{ui?.rule3Title}</strong>
+                  <span>{ui?.rule3Body}</span>
+                </div>
+              </li>
+            </ol>
           </div>
 
-          <div className="neon-sign" onClick={handleSecretSignTap}>
-            <div className="neon-sub">{ui?.shopSubBanner ?? 'FAST CASH • ZERO QUESTIONS'}</div>
-            <h1 className="neon-title">{pack.shopName}</h1>
-          </div>
+          {/* Right column: The Product Moment — a real Episode 1 printed loan contract slip */}
+          <div className="hero-preview-col" aria-label="Sample loan ledger preview">
+            <div className="preview-slip ledger-accent-left">
+              <div className="preview-slip-head">
+                <div className="preview-slip-meta">
+                  <span className="preview-case-num">
+                    {isHindi ? 'केस 01 · झलक' : 'Case 01 · Preview'}
+                  </span>
+                  <span className="preview-concept">{heroPreview.scenario.conceptTag}</span>
+                </div>
+                <span className="preview-seal">
+                  {ui?.approvedStampText ?? 'मंज़ूर'}
+                </span>
+              </div>
 
-          <p className="title-tagline">{pack.introTagline}</p>
+              <div className="preview-borrower-row">
+                <CustomerAvatar appearance={heroPreview.scenario.avatar} mood="hopeful" size={56} />
+                <div>
+                  <div className="preview-borrower-name">{heroPreview.scenario.name}</div>
+                  <div className="preview-borrower-sub">
+                    {heroPreview.scenario.needTitle} ·{' '}
+                    {formatMoney(heroPreview.scenario.amountNeeded, pack.currency)}
+                  </div>
+                </div>
+              </div>
 
-          {/* Primary CTA ABOVE the 3 rule cards so mobile viewers see Play immediately! */}
-          <div className="title-actions">
-            <button type="button" className="btn-primary-xl" onClick={startShift}>
-              <Play size={20} fill="currentColor" />{' '}
-              {ui?.clockInBtn ?? `Clock In & Start Shift (${pack.scenarios.length} Customers)`}
-            </button>
-          </div>
+              <div className="preview-offer-strip">
+                <div>
+                  <div className="preview-offer-title">{heroPreview.option.title}</div>
+                  <div className="preview-offer-sub">{heroPreview.option.badge}</div>
+                </div>
+                <div className="preview-offer-emi">
+                  <strong>
+                    {formatMoney(heroPreview.metrics.headlineMonthlyPayment, pack.currency)}
+                  </strong>
+                  <span>{heroPreview.option.displayPaymentLabel}</span>
+                </div>
+              </div>
 
-          <div className="title-rules-grid">
-            <div className="rule-box">
-              <div className="rule-num">01</div>
-              <div>
-                <strong>{ui?.rule1Title ?? 'Read the Borrower'}</strong>
-                <p>
-                  {ui?.rule1Body ??
-                    'Listen to what each customer cares about (low monthly payment, fast cash, early payoff).'}
-                </p>
+              <MoneyShockBar
+                principal={heroPreview.metrics.principal}
+                baseLabel={heroPreview.metrics.effectiveBaseLabel}
+                totalRepaid={heroPreview.metrics.totalRepaid}
+                profit={heroPreview.metrics.totalProfit}
+                currency={pack.currency}
+                lang={lang}
+                compact
+              />
+
+              <div className="preview-slip-receipt">
+                {heroPreview.metrics.breakdownLines.map((line, idx) => (
+                  <div
+                    key={idx}
+                    className={`preview-receipt-row ${line.highlight ? 'is-accent' : ''}`}
+                  >
+                    <span>{line.label}</span>
+                    <strong>{formatMoney(line.value, pack.currency)}</strong>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="rule-box">
-              <div className="rule-num">02</div>
-              <div>
-                <strong>{ui?.rule2Title ?? 'Pick the Most Profitable Loan'}</strong>
-                <p>
-                  {ui?.rule2Body ??
-                    'Choose between Offers A, B, or C to extract the highest total interest & fees.'}
-                </p>
-              </div>
-            </div>
-            <div className="rule-box">
-              <div className="rule-num">03</div>
-              <div>
-                <strong>{ui?.rule3Title ?? 'Learn the Real-World Trap'}</strong>
-                <p>
-                  {ui?.rule3Body ??
-                    'Every deal reveals the exact math behind predatory lending so you never fall for it IRL.'}
-                </p>
-              </div>
-            </div>
           </div>
-
-          <div className="title-footnote">
-            {pack.brandName} × {pack.shopName} • {pack.subtitle}
-          </div>
-        </div>
+        </main>
       </div>
     )
   }
 
-  // Final Clock-Out Report
   if (phase === 'report') {
     return (
       <BossEmailReport
@@ -375,30 +432,35 @@ export const App: React.FC = () => {
 
   const lastDecision = decisions[decisions.length - 1]
   const isRevealed = phase === 'round_result'
-  const offerWord = isHindi ? 'ऑफर' : 'OFFER'
+  const offerWord = isHindi ? 'ऑफर' : 'Offer'
 
   return (
     <div className="desk-app" data-theme={pack.themeVariant}>
-      {/* Top HUD Bar */}
+      {/* Quiet Warm-Paper Top Bar */}
       <header className="hud-bar">
         <div className="hud-left">
           <button
             type="button"
             className="hud-logo-btn"
             onClick={() => setPhase('title')}
-            title="Back to Title Screen"
+            title={isHindi ? 'होम स्क्रीन' : 'Back to home'}
           >
-            <span className="hud-brand-kicker">{pack.brandName}</span>
-            <span className="hud-logo">{pack.shopName}</span>
+            <span className="ledger-mark-bar" aria-hidden="true" />
+            <span className="hud-logo-stack">
+              <span className="hud-brand-kicker">{pack.brandName}</span>
+              <span className="hud-logo">{pack.shopName}</span>
+            </span>
           </button>
+
           <div className="hud-progress">
-            {ui?.customerWord ?? 'Customer'} <strong>{currentScenario.roundNumber}</strong> /{' '}
-            {pack.scenarios.length}
+            <span className="hud-progress-text">
+              {ui?.customerWord ?? 'Customer'} {currentScenario.roundNumber}/{pack.scenarios.length}
+            </span>
             <div className="progress-track">
               <div
                 className="progress-fill"
                 style={{
-                  width: `${(currentScenario.roundNumber / pack.scenarios.length) * 100}%`,
+                  transform: `scaleX(${currentScenario.roundNumber / pack.scenarios.length})`,
                 }}
               />
             </div>
@@ -407,19 +469,20 @@ export const App: React.FC = () => {
 
         <div className="hud-center">
           <div className="profit-ticker">
-            <span className="ticker-label">{ui?.shiftProfitLabel ?? 'SHIFT PROFIT'}</span>
+            <span className="ticker-label">{ui?.shiftProfitLabel ?? 'Total profit'}</span>
             <span className="ticker-amount">{formatMoney(totalProfit, pack.currency)}</span>
           </div>
 
-          <div className="rep-meter" title={ui?.reputationLabel ?? 'Shop Reputation'}>
-            <span className="ticker-label">{ui?.reputationLabel ?? 'REPUTATION'}</span>
+          <div className="rep-meter" title={ui?.reputationLabel ?? 'Reputation'}>
+            <span className="ticker-label">{ui?.reputationLabel ?? 'Reputation'}</span>
             <div className="rep-stars" aria-label={`Reputation ${reputation} out of 5`}>
               {[1, 2, 3, 4, 5].map((s) => (
                 <Star
                   key={s}
                   size={15}
-                  fill={s <= reputation ? '#F5B700' : 'none'}
-                  color={s <= reputation ? '#F5B700' : '#64748B'}
+                  strokeWidth={1.5}
+                  fill={s <= reputation ? 'currentColor' : 'none'}
+                  className={s <= reputation ? 'star-filled' : 'star-empty'}
                 />
               ))}
             </div>
@@ -434,11 +497,11 @@ export const App: React.FC = () => {
               sound.playClick()
               setShowHint((h) => !h)
             }}
-            title={ui?.bossTipBtn ?? 'Boss Tip'}
-            aria-label={ui?.bossTipBtn ?? 'Boss Tip'}
+            title={ui?.bossTipBtn ?? 'Boss tip'}
+            aria-label={ui?.bossTipBtn ?? 'Boss tip'}
           >
-            <StickyNote size={16} />
-            <span className="hud-btn-text">{ui?.bossTipBtn ?? 'Boss Tip'}</span>
+            <StickyNote size={16} strokeWidth={1.5} />
+            <span className="hud-btn-text">{ui?.bossTipBtn ?? 'Boss tip'}</span>
           </button>
 
           <button
@@ -448,10 +511,10 @@ export const App: React.FC = () => {
               sound.playClick()
               setShowCalc((c) => !c)
             }}
-            title={ui?.calcBtn ?? 'Calc'}
-            aria-label={ui?.calcBtn ?? 'Calc'}
+            title={ui?.calcBtn ?? 'Calculator'}
+            aria-label={ui?.calcBtn ?? 'Calculator'}
           >
-            <Calculator size={16} />
+            <Calculator size={16} strokeWidth={1.5} />
             <span className="hud-btn-text">{ui?.calcBtn ?? 'Calc'}</span>
           </button>
 
@@ -462,31 +525,31 @@ export const App: React.FC = () => {
             aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
             title={muted ? 'Unmute sounds' : 'Mute sounds'}
           >
-            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            {muted ? <VolumeX size={16} strokeWidth={1.5} /> : <Volume2 size={16} strokeWidth={1.5} />}
           </button>
         </div>
       </header>
 
       {/* Main Desk Surface */}
       <main className="desk-main">
-        {/* Customer Counter Stage */}
-        <section className="customer-window-card">
+        {/* Customer Ledger Card (signature vermilion margin rule on left) */}
+        <section className="customer-window-card ledger-accent-left">
           <div className="customer-left">
-            <CustomerAvatar appearance={currentScenario.avatar} mood={avatarMood} size={116} />
-            <div className="customer-id-badge">
+            <CustomerAvatar appearance={currentScenario.avatar} mood={avatarMood} size={96} />
+            <div className="customer-id-block">
               <div className="customer-name">{currentScenario.name}</div>
               <div className="customer-role">{currentScenario.ageRole}</div>
             </div>
           </div>
 
           <div className="customer-right">
-            <div className="customer-meta-tags">
-              <span className="need-pill">
-                {ui?.wantsLabel ?? 'WANTS:'}{' '}
-                <strong>{formatMoney(currentScenario.amountNeeded, pack.currency)}</strong> •{' '}
+            <div className="customer-meta-row">
+              <span className="need-line">
+                <span className="need-label">{ui?.wantsLabel ?? 'Need'}:</span>{' '}
+                <strong>{formatMoney(currentScenario.amountNeeded, pack.currency)}</strong> ·{' '}
                 {currentScenario.needTitle}
               </span>
-              <span className="priority-pill">{currentScenario.customerPriorityBadge}</span>
+              <span className="priority-tag">{currentScenario.customerPriorityBadge}</span>
             </div>
 
             <div className="speech-bubble">
@@ -498,7 +561,10 @@ export const App: React.FC = () => {
             {showHint && !isRevealed && (
               <div className="sticky-note">
                 <div className="sticky-note-title">
-                  <Lightbulb size={14} /> {pack.bossName} — {ui?.bossTipBtn ?? 'STICKY NOTE'}
+                  <Lightbulb size={16} strokeWidth={1.5} />
+                  <span>
+                    {pack.bossName} · {ui?.bossTipBtn ?? 'Note'}
+                  </span>
                 </div>
                 <p>{currentScenario.bossStickyNote}</p>
               </div>
@@ -506,73 +572,86 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* Immediate Result Banner */}
+        {/* Immediate Result Reveal (Kachcha Chittha) */}
         {isRevealed && selectedOption && selectedMetrics && bestForCurrent && lastDecision && (
           <section
             ref={resultBannerRef}
-            className={`result-banner ${lastDecision.hitMaxProfit ? 'result-win' : 'result-miss'}`}
+            className={`result-banner ledger-accent-left ${
+              lastDecision.hitMaxProfit ? 'result-win' : 'result-miss'
+            }`}
             aria-live="polite"
           >
             <div className="result-header">
               <div className="result-status">
-                {lastDecision.hitMaxProfit ? (
-                  <>
-                    <CheckCircle2 size={24} />
-                    <div>
-                      <div className="result-headline">
-                        {ui?.maxProfitHeadline ?? 'MAX PROFIT EXTRACTED!'}
-                      </div>
-                      <div className="result-sub">
-                        {isHindi
-                          ? `${formatMoney(currentScenario.amountNeeded, pack.currency)} के लोन पर +${formatMoney(selectedMetrics.totalProfit, pack.currency)} का मुनाफ़ा!`
-                          : isHinglish
-                            ? `${formatMoney(currentScenario.amountNeeded, pack.currency)} ke loan par +${formatMoney(selectedMetrics.totalProfit, pack.currency)} ka munafa!`
-                            : `You earned +${formatMoney(selectedMetrics.totalProfit, pack.currency)} on a ${formatMoney(currentScenario.amountNeeded, pack.currency)} loan!`}
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <XCircle size={24} />
-                    <div>
-                      <div className="result-headline">
-                        {ui?.missedProfitHeadline ?? 'YOU LEFT MONEY ON THE TABLE!'}
-                      </div>
-                      <div className="result-sub">
-                        {isHindi ? (
-                          <>
-                            तुम्हें <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> मिले, पर ऑफर{' '}
-                            <strong>{bestForCurrent.option.code}</strong> से{' '}
-                            <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> की कमाई होती!
-                          </>
-                        ) : isHinglish ? (
-                          <>
-                            Tumhe <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> mile, par Offer{' '}
-                            <strong>{bestForCurrent.option.code}</strong> se{' '}
-                            <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> ki kamai hoti!
-                          </>
-                        ) : (
-                          <>
-                            You earned <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong>, but Offer{' '}
-                            <strong>{bestForCurrent.option.code}</strong> would have made{' '}
-                            <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong>!
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </>
-                )}
+                <span
+                  className={`result-icon-badge ${
+                    lastDecision.hitMaxProfit ? 'is-win' : 'is-miss'
+                  }`}
+                >
+                  {lastDecision.hitMaxProfit ? (
+                    <Check size={16} strokeWidth={2} />
+                  ) : (
+                    <X size={16} strokeWidth={2} />
+                  )}
+                </span>
+                <div>
+                  <div className="result-headline">
+                    {lastDecision.hitMaxProfit
+                      ? ui?.maxProfitHeadline ?? 'Highest profit selected'
+                      : ui?.missedProfitHeadline ?? 'Higher-profit deal missed'}
+                  </div>
+                  <div className="result-sub">
+                    {lastDecision.hitMaxProfit ? (
+                      isHindi ? (
+                        <>
+                          {formatMoney(currentScenario.amountNeeded, pack.currency)} के केस पर{' '}
+                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> का मुनाफ़ा
+                        </>
+                      ) : isHinglish ? (
+                        <>
+                          {formatMoney(currentScenario.amountNeeded, pack.currency)} ke case par{' '}
+                          <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> ka munafa
+                        </>
+                      ) : (
+                        <>
+                          Earned <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> on{' '}
+                          {formatMoney(currentScenario.amountNeeded, pack.currency)}
+                        </>
+                      )
+                    ) : isHindi ? (
+                      <>
+                        आपको <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> मिले, जबकि ऑफर{' '}
+                        <strong>{bestForCurrent.option.code}</strong> से{' '}
+                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> बनते
+                      </>
+                    ) : isHinglish ? (
+                      <>
+                        Aapko <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> mile, jabki Offer{' '}
+                        <strong>{bestForCurrent.option.code}</strong> se{' '}
+                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong> bante
+                      </>
+                    ) : (
+                      <>
+                        Earned <strong>+{formatMoney(selectedMetrics.totalProfit, pack.currency)}</strong> vs Offer{' '}
+                        <strong>{bestForCurrent.option.code}</strong> at{' '}
+                        <strong>+{formatMoney(bestForCurrent.metrics.totalProfit, pack.currency)}</strong>
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
 
-              <button type="button" className="btn-next-customer" onClick={handleNextCustomer}>
-                {roundIdx + 1 >= pack.scenarios.length
-                  ? ui?.clockOutBtn ?? 'Clock Out & View Boss Email'
-                  : ui?.nextCustomerBtn ?? 'Next Customer'}
-                <ArrowRight size={18} />
+              <button type="button" className="btn-primary-lg" onClick={handleNextCustomer}>
+                <span>
+                  {roundIdx + 1 >= pack.scenarios.length
+                    ? ui?.clockOutBtn ?? 'View final ledger'
+                    : ui?.nextCustomerBtn ?? 'Next customer'}
+                </span>
+                <ArrowRight size={16} strokeWidth={1.5} />
               </button>
             </div>
 
-            {/* Visual Borrowed vs Repaid Magnitude Shock Bar */}
+            {/* The Primary Data Moment: Borrowed vs Repaid Comparison Bar */}
             <MoneyShockBar
               principal={selectedMetrics.principal}
               baseLabel={selectedMetrics.effectiveBaseLabel}
@@ -583,11 +662,12 @@ export const App: React.FC = () => {
             />
 
             <div className="result-details-grid">
-              {/* Math receipt */}
               <div className="receipt-box">
                 <div className="receipt-title">
-                  <TrendingUp size={14} /> {offerWord} {selectedOption.code}{' '}
-                  {ui?.receiptTitleSuffix ?? 'RECEIPT'}
+                  <Receipt size={16} strokeWidth={1.5} />
+                  <span>
+                    {offerWord} {selectedOption.code} {ui?.receiptTitleSuffix ?? 'receipt'}
+                  </span>
                 </div>
                 {selectedMetrics.breakdownLines.map((line, i) => (
                   <div key={i} className={`receipt-row ${line.highlight ? 'is-highlight' : ''}`}>
@@ -596,25 +676,26 @@ export const App: React.FC = () => {
                   </div>
                 ))}
                 <div className="receipt-row receipt-total">
-                  <span>{ui?.customerPaysTotalLabel ?? 'Customer Pays Total'}</span>
+                  <span>{ui?.customerPaysTotalLabel ?? 'Total repaid'}</span>
                   <strong>{formatMoney(selectedMetrics.totalRepaid, pack.currency)}</strong>
                 </div>
               </div>
 
-              {/* Boss reaction + Real-world takeaway */}
               <div className="feedback-col">
                 <div className="boss-quote-mini">
                   <strong>{pack.bossName}:</strong> {selectedOption.bossReaction}
                 </div>
-                <div className="outcome-explain">{selectedOption.outcomeExplanation}</div>
+                <p className="outcome-explain">{selectedOption.outcomeExplanation}</p>
                 <div className="real-lesson-box">
                   <div className="real-lesson-title">
-                    <ShieldAlert size={15} /> {ui?.realLessonPrefix ?? 'REAL-WORLD LESSON'}:{' '}
-                    {currentScenario.conceptTag}
+                    <ShieldCheck size={16} strokeWidth={1.5} />
+                    <span>
+                      {ui?.realLessonPrefix ?? 'Real lesson'} · {currentScenario.conceptTag}
+                    </span>
                   </div>
                   <p>{currentScenario.realWorldLesson}</p>
                   {currentScenario.rbiOrTrustBadge && (
-                    <div className="rbi-inline-pill">✓ {currentScenario.rbiOrTrustBadge}</div>
+                    <div className="rbi-inline-pill">{currentScenario.rbiOrTrustBadge}</div>
                   )}
                 </div>
               </div>
@@ -622,17 +703,17 @@ export const App: React.FC = () => {
           </section>
         )}
 
-        {/* 3 Loan Option Slips */}
+        {/* 3 Printed Loan Offer Slips */}
         <section className="offers-section">
           <div className="offers-header">
             <h2>
               {isRevealed
-                ? ui?.compareOffersHeading ?? 'All 3 Loan Contracts Compared'
-                : ui?.chooseOfferHeading ?? 'Choose Which Loan Contract to Slide Under the Glass:'}
+                ? ui?.compareOffersHeading ?? 'All 3 offers compared'
+                : ui?.chooseOfferHeading ?? 'Choose an offer to approve'}
             </h2>
             {!isRevealed && (
               <span className="offers-hint-inline">
-                {ui?.goalHint ?? 'Goal: Pick the deal with the HIGHEST TOTAL PROFIT for the shop'}
+                {ui?.goalHint ?? 'Pick the deal with the highest total profit'}
               </span>
             )}
           </div>
@@ -657,10 +738,8 @@ export const App: React.FC = () => {
         </section>
       </main>
 
-      {/* Optional Desk Calculator */}
       {showCalc && <DeskCalculator lang={lang} onClose={() => setShowCalc(false)} />}
 
-      {/* Mid-Shift Boss Interlude Modal */}
       {phase === 'interlude' && activeInterlude && (
         <InterludeModal
           interlude={activeInterlude}

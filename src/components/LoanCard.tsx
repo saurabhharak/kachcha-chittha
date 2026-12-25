@@ -1,5 +1,5 @@
 import React from 'react'
-import { CheckCircle2, FileText, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, FileText } from 'lucide-react'
 import type {
   ComputedLoanMetrics,
   CurrencyFormat,
@@ -43,7 +43,7 @@ export const LoanCard: React.FC<LoanCardProps> = ({
     .filter(Boolean)
     .join(' ')
 
-  const offerWord = lang === 'hi' ? 'ऑफर' : 'OFFER'
+  const offerWord = lang === 'hi' ? 'ऑफर' : 'Offer'
 
   return (
     <button
@@ -53,7 +53,7 @@ export const LoanCard: React.FC<LoanCardProps> = ({
       onClick={() => onSelect(option)}
       aria-label={`${offerWord} ${option.code}: ${option.title}`}
     >
-      {/* Top strip */}
+      {/* Top metadata row */}
       <div className="loan-card-top">
         <span className="loan-code">
           {offerWord} {option.code}
@@ -61,11 +61,11 @@ export const LoanCard: React.FC<LoanCardProps> = ({
         <span className="loan-badge">{option.badge}</span>
       </div>
 
-      {/* Title */}
+      {/* Title & tagline */}
       <h3 className="loan-title">{option.title}</h3>
       <p className="loan-tagline">{option.tagline}</p>
 
-      {/* Big monthly payment box */}
+      {/* Primary tabular figure well */}
       <div className="loan-headline-box">
         <div className="loan-headline-amount">
           {formatMoney(metrics.headlineMonthlyPayment, currency)}
@@ -76,7 +76,8 @@ export const LoanCard: React.FC<LoanCardProps> = ({
       {/* Fine print bullets */}
       <div className="loan-fineprint">
         <div className="loan-fineprint-label">
-          <FileText size={12} /> {ui?.finePrintHeader ?? 'CONTRACT TERMS & FINE PRINT'}
+          <FileText size={16} strokeWidth={1.5} />
+          <span>{ui?.finePrintHeader ?? 'Contract terms'}</span>
         </div>
         <ul>
           {option.finePrint.map((line, i) => (
@@ -85,36 +86,37 @@ export const LoanCard: React.FC<LoanCardProps> = ({
         </ul>
       </div>
 
-      {/* Stamp overlay when chosen */}
+      {/* Vermilion rubber seal when stamped */}
       {isSelected && (
         <div className="approved-stamp" aria-hidden="true">
-          {ui?.approvedStampText ?? 'APPROVED'}
+          {ui?.approvedStampText ?? 'Approved'}
         </div>
       )}
 
-      {/* Profit reveal footer */}
+      {/* Footer: reveal vs action */}
       {revealed ? (
         <div className={`loan-reveal-footer ${isBestProfit ? 'is-max' : ''}`}>
           <div className="loan-reveal-row">
-            <span>{ui?.totalPaidLabel ?? 'Total Paid:'}</span>
+            <span>{ui?.totalPaidLabel ?? 'Total paid'}</span>
             <strong>{formatMoney(metrics.totalRepaid, currency)}</strong>
           </div>
           <div className="loan-reveal-row profit-row">
-            <span>{ui?.yourProfitLabel ?? 'Your Profit:'}</span>
+            <span>{ui?.yourProfitLabel ?? 'Shop profit'}</span>
             <strong>+{formatMoney(metrics.totalProfit, currency)}</strong>
           </div>
           {isBestProfit && (
             <div className="max-profit-pill">
-              <Sparkles size={12} /> {ui?.maxProfitPill ?? 'MAX PROFIT CHOICE'}
+              <Check size={16} strokeWidth={1.5} />
+              <span>{ui?.maxProfitPill ?? 'Highest profit'}</span>
             </div>
           )}
         </div>
       ) : (
         <div className="loan-cta-strip">
-          <CheckCircle2 size={15} />
           <span>
-            {ui?.stampOfferPrefix ?? 'STAMP & OFFER DEAL'} {option.code}
+            {ui?.stampOfferPrefix ?? 'Approve Offer'} {option.code}
           </span>
+          <ArrowRight size={16} strokeWidth={1.5} />
         </div>
       )}
     </button>

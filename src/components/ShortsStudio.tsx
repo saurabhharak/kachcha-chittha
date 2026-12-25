@@ -7,9 +7,11 @@ import {
   EyeOff,
   FileText,
   Film,
+  Heart,
+  MessageSquare,
   RotateCcw,
+  Share2,
   ShieldCheck,
-  Sparkles,
   Timer,
   Volume2,
   VolumeX,
@@ -36,20 +38,20 @@ interface ShortsStudioProps {
 }
 
 const BEAT_NAMES_HI = [
-  '1. हुक (0-3s)',
-  '2. ऑफर (3-12s)',
+  '1. हुक (0–3s)',
+  '2. ऑफर (3–12s)',
   '3. 3s टाइमर',
-  '4. मंज़ूर स्टैंप',
+  '4. मंज़ूर मुहर',
   '5. कच्चा चिट्ठा',
-  '6. बचाव मंत्र',
+  '6. बचाव नियम',
 ]
 
 const BEAT_NAMES_EN = [
-  '1. Hook (0-3s)',
-  '2. Offers (3-12s)',
-  '3. 3s Guess',
-  '4. Stamp Slam',
-  '5. Math Shock',
+  '1. Hook (0–3s)',
+  '2. Offers (3–12s)',
+  '3. 3s guess',
+  '4. Stamp',
+  '5. Math reveal',
   '6. Takeaway',
 ]
 
@@ -78,7 +80,6 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
   const isIndia = pack.family === 'india'
   const beatNames = isHindi ? BEAT_NAMES_HI : BEAT_NAMES_EN
 
-  // Clamp episode index when switching between 10-ep India packs and 9-ep US pack
   useEffect(() => {
     if (epIdx >= pack.scenarios.length) {
       setEpIdx(0)
@@ -105,14 +106,12 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
     [scenario, activeChoice, lang]
   )
 
-  // Reset beat when changing episode or pack
   useEffect(() => {
     setBeat(0)
     setManualChosen(null)
     setCountdown(3)
   }, [epIdx, pack.id])
 
-  // Countdown ticker on Beat 2
   useEffect(() => {
     if (beat !== 2) return
     setCountdown(3)
@@ -136,7 +135,6 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
     }
   }, [beat])
 
-  // SFX & shake on Beat 3 (Stamp), Beat 4 (Reveal), Beat 5 (Mantra)
   useEffect(() => {
     if (beat === 3) {
       sound.playStamp()
@@ -144,7 +142,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
       const t = setTimeout(() => {
         sound.playCashRegister()
         setShaking(false)
-      }, 240)
+      }, 220)
       return () => clearTimeout(t)
     }
     if (beat === 4) {
@@ -155,7 +153,6 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
     }
   }, [beat])
 
-  // Keyboard shortcuts: Space / ArrowRight = next beat, ArrowLeft = prev beat, 1/2/3 = pick offer, R = replay
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -199,43 +196,51 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
   const script = scenario.shortsScript
 
   const timerPrompt = isHindi
-    ? 'सबसे ज़्यादा कमाई किसमें? कमेंट में बताओ!'
+    ? 'सबसे ज़्यादा कमाई किसमें — कमेंट में बताएँ'
     : isHinglish
-      ? 'Sabse zyada kamai kisme? Comment A, B ya C!'
-      : 'Max profit deal? Comment A, B, or C!'
+      ? 'Sabse zyada kamai kisme — comment A, B ya C'
+      : 'Highest profit deal — comment A, B, or C'
 
-  const timerDoneLabel = isHindi ? 'समय!' : isHinglish ? 'TIME UP!' : 'TIME!'
+  const timerDoneLabel = isHindi ? 'समय' : 'Time'
   const offerPrefix = isHindi ? 'ऑफर' : 'Offer'
 
   return (
-    <div className="studio-layout" data-theme={pack.themeVariant}>
-      {/* LEFT / CENTER: Exact 9:16 Vertical Phone Stage (Safe-zone padded for YouTube Shorts!) */}
+    <div className="studio-layout">
+      {/* LEFT / CENTER: Exact 9:16 Warm Bahi-Khaata Paper Frame */}
       <div className="studio-stage-area">
         <div className={`shorts-phone-frame ${shaking ? 'is-shaking' : ''}`}>
           {/* Top Brand Strip */}
           <div className="shorts-top-strip">
-            <span className="shorts-brand-pill">{pack.brandName}</span>
+            <span className="shorts-brand-mark">
+              <span className="ledger-mark-bar" aria-hidden="true" />
+              {pack.brandName}
+            </span>
             <span className="shorts-shop-mini">{pack.shopName}</span>
-            <span className="shorts-ep-pill">EP {scenario.roundNumber}</span>
+            <span className="shorts-ep-pill">Ep {scenario.roundNumber}</span>
           </div>
 
-          {/* Main Vertical Content — Safe-zone inset keeps right 15% & bottom 18% clean! */}
+          {/* Main Vertical Content — Safe-zone padded clear of right 15% & bottom 18% YT UI */}
           <div className="shorts-body">
             {/* BEAT 0–3: Customer + Cards Stage */}
             {beat <= 3 && (
               <>
-                <div className={`shorts-customer-card ${beat === 0 ? 'shorts-hook-hero' : ''}`}>
+                <div
+                  className={`shorts-customer-card ledger-accent-left ${
+                    beat === 0 ? 'shorts-hook-hero' : ''
+                  }`}
+                >
                   <div className="shorts-customer-top">
                     <CustomerAvatar
                       appearance={scenario.avatar}
                       mood={avatarMood}
-                      size={beat === 0 ? 104 : 68}
+                      size={beat === 0 ? 96 : 64}
                     />
                     <div className="shorts-customer-info">
                       <div className="shorts-cname">{scenario.name}</div>
                       <div className="shorts-crole">{scenario.ageRole}</div>
-                      <div className="shorts-amount-badge">
-                        {formatMoney(scenario.amountNeeded, pack.currency)} • {scenario.needTitle}
+                      <div className="shorts-amount-line">
+                        <strong>{formatMoney(scenario.amountNeeded, pack.currency)}</strong> ·{' '}
+                        <span>{scenario.needTitle}</span>
                       </div>
                     </div>
                   </div>
@@ -253,7 +258,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
                 {beat === 2 && (
                   <div className="shorts-timer-banner">
                     <div className="shorts-timer-top">
-                      <Timer size={15} />
+                      <Timer size={16} strokeWidth={1.5} />
                       <span>{timerPrompt}</span>
                       <strong className="shorts-timer-num">
                         {countdown > 0 ? `${countdown}s` : timerDoneLabel}
@@ -262,13 +267,13 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
                     <div className="shorts-timer-bar">
                       <div
                         className="shorts-timer-fill"
-                        style={{ width: `${(countdown / 3) * 100}%` }}
+                        style={{ transform: `scaleX(${countdown / 3})` }}
                       />
                     </div>
                   </div>
                 )}
 
-                {/* Beat 1–3: 3 Ultra-Clean Vertical Loan Cards (100% inside left 84% safe zone!) */}
+                {/* Beat 1–3: 3 Clean Ledger Loan Slips */}
                 {beat >= 1 && (
                   <div className="shorts-cards-stack">
                     {optionMetrics.map(({ option, metrics }) => {
@@ -289,7 +294,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
                               <div className="shorts-card-title">{option.title}</div>
                               <div className="shorts-card-bullets">
                                 {bullets.map((b, i) => (
-                                  <span key={i}>• {b}</span>
+                                  <span key={i}>· {b}</span>
                                 ))}
                               </div>
                             </div>
@@ -303,7 +308,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
 
                           {isStamped && (
                             <div className="shorts-stamp-slam">
-                              {pack.ui?.approvedStampText ?? 'APPROVED'}
+                              {pack.ui?.approvedStampText ?? 'Approved'}
                             </div>
                           )}
                         </button>
@@ -314,25 +319,23 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
 
                 {beat === 0 && (
                   <div className="shorts-teaser-footer">
-                    <Sparkles size={15} />
                     <span>
-                      {pack.shopName}: &ldquo;
-                      {pack.ui?.shopSubBanner ?? 'Fast Cash • Zero Questions'}&rdquo;
+                      {pack.shopName} · {pack.ui?.shopSubBanner ?? 'Fast cash, long terms'}
                     </span>
                   </div>
                 )}
               </>
             )}
 
-            {/* BEAT 4: KACHCHA CHITTHA VISUAL MATH SHOCK */}
+            {/* BEAT 4: KACHCHA CHITTHA VISUAL MATH REVEAL */}
             {beat === 4 && (
               <div className="shorts-reveal-panel">
                 <div className="shorts-kc-banner">
-                  {pack.ui?.reportBrandStamp ?? 'THE REAL MATH!'}
+                  {pack.ui?.reportBrandStamp ?? 'The real math'}
                 </div>
 
-                <div className="shorts-reveal-header">
-                  <CustomerAvatar appearance={scenario.avatar} mood="shocked" size={64} />
+                <div className="shorts-reveal-header ledger-accent-left">
+                  <CustomerAvatar appearance={scenario.avatar} mood="shocked" size={60} />
                   <div>
                     <div className="shorts-reveal-tag">{scenario.conceptTag}</div>
                     <div className="shorts-reveal-deal">
@@ -369,89 +372,89 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
               </div>
             )}
 
-            {/* BEAT 5: 1-LINE BACHAV MANTRA (END CARD) */}
+            {/* BEAT 5: 1-LINE BACHAV NIYAM (END CARD) */}
             {beat === 5 && (
               <div className="shorts-mantra-panel">
                 <div className="shorts-mantra-badge">
-                  <ShieldCheck size={18} />
+                  <ShieldCheck size={16} strokeWidth={1.5} />
                   <span>
-                    {isHindi ? 'बचाव मंत्र' : isIndia ? 'BACHAV MANTRA' : 'SURVIVAL RULE'}
+                    {isHindi ? 'बचाव नियम' : isIndia ? 'Bachav niyam' : 'Survival rule'}
                   </span>
                 </div>
 
                 <h2 className="shorts-mantra-concept">{scenario.conceptTag}</h2>
 
-                <div className="shorts-mantra-box">
+                <div className="shorts-mantra-box ledger-accent-left">
                   <p>{scenario.borrowerDefenseTip}</p>
                 </div>
 
                 {scenario.rbiOrTrustBadge && (
-                  <div className="shorts-rbi-pill">
-                    <span>✓ {scenario.rbiOrTrustBadge}</span>
-                  </div>
+                  <div className="shorts-rbi-pill">{scenario.rbiOrTrustBadge}</div>
                 )}
 
                 <div className="shorts-comment-cta">
                   <strong>
                     {isHindi
-                      ? 'कमेंट में बताओ 👇'
+                      ? 'कमेंट में बताएँ'
                       : isHinglish
-                        ? 'COMMENT MEIN BATAO 👇'
-                        : 'COMMENT BELOW 👇'}
+                        ? 'Comment mein batayein'
+                        : 'Comment below'}
                   </strong>
                   <p>
                     {script?.commentBait ??
                       (isHindi
-                        ? 'तुमने पहले A, B या C — क्या सोचा था?'
-                        : 'Which option did you guess first — A, B, or C?')}
+                        ? 'आपने पहले A, B या C — क्या सोचा था'
+                        : 'Which option did you guess first — A, B, or C')}
                   </p>
                 </div>
 
                 <div className="shorts-brand-watermark">
-                  {pack.brandName} • {pack.shopName}
+                  {pack.brandName} · {pack.shopName}
                 </div>
               </div>
             )}
           </div>
 
-          {/* YouTube Shorts Safe-Zone Overlay Guide */}
+          {/* YouTube Shorts Safe-Zone Overlay Guide (uses Lucide icons, zero emoji) */}
           {showSafeZones && (
             <div className="yt-safe-overlay" aria-hidden="true">
               <div className="yt-safe-right">
                 <span>YT UI</span>
-                <div className="yt-dot">👍</div>
-                <div className="yt-dot">💬</div>
-                <div className="yt-dot">↗</div>
+                <Heart size={16} strokeWidth={1.5} />
+                <MessageSquare size={16} strokeWidth={1.5} />
+                <Share2 size={16} strokeWidth={1.5} />
               </div>
               <div className="yt-safe-bottom">
-                YOUTUBE SHORTS SAFE ZONE — KEEP IMPORTANT TEXT ABOVE THIS LINE
+                YouTube Shorts safe zone — keep text above this line
               </div>
             </div>
           )}
         </div>
       </div>
 
-      {/* RIGHT PANEL: Creator Director Controls & Teleprompter (OUTSIDE 9:16 recording crop!) */}
+      {/* RIGHT PANEL: Quiet Graphite Creator Sidebar (OUTSIDE 9:16 crop) */}
       <aside className="studio-sidebar">
         <div className="studio-sidebar-top">
           <div className="studio-badge">
-            <Film size={16} /> 9:16 SHORTS DIRECTOR
+            <Film size={16} strokeWidth={1.5} />
+            <span>9:16 Shorts Director</span>
           </div>
-          <button type="button" className="btn-secondary-sm" onClick={onExit}>
-            <ArrowLeft size={14} /> Exit Studio
+          <button type="button" className="studio-exit-btn" onClick={onExit}>
+            <ArrowLeft size={16} strokeWidth={1.5} />
+            <span>Exit</span>
           </button>
         </div>
 
-        {/* Language / Pack switcher */}
+        {/* Language switcher */}
         <div className="studio-control-group">
-          <label className="studio-label">LANGUAGE / PACK</label>
+          <span className="studio-label">Language</span>
           <div className="pack-pill-row">
             {availablePacks.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 aria-pressed={p.id === pack.id}
-                className={`pack-switch-btn ${p.id === pack.id ? 'active' : ''}`}
+                className={`studio-seg-btn ${p.id === pack.id ? 'active' : ''}`}
                 onClick={() => onSelectPack(p.id)}
               >
                 {p.languageLabel}
@@ -463,7 +466,7 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
         {/* Episode Picker */}
         <div className="studio-control-group">
           <label className="studio-label" htmlFor="ep-select">
-            EPISODE PICKER ({pack.scenarios.length} EPISODES)
+            Episode ({pack.scenarios.length})
           </label>
           <select
             id="ep-select"
@@ -479,11 +482,17 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
           </select>
         </div>
 
-        {/* Beat Stepper */}
+        {/* Beat Stepper with keycaps */}
         <div className="studio-control-group">
-          <label className="studio-label">
-            DIRECTOR BEATS (SPACEBAR / ← → / 1-2-3)
-          </label>
+          <div className="studio-label-row">
+            <span className="studio-label">Director beats</span>
+            <span className="keycap-group">
+              <kbd className="keycap">Space</kbd>
+              <kbd className="keycap">←</kbd>
+              <kbd className="keycap">→</kbd>
+              <kbd className="keycap">1–3</kbd>
+            </span>
+          </div>
           <div className="beat-pills-grid">
             {beatNames.map((label, idx) => (
               <button
@@ -505,7 +514,8 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
               disabled={beat === 0}
               onClick={() => setBeat((b) => Math.max(0, b - 1))}
             >
-              <ChevronLeft size={16} /> Prev
+              <ChevronLeft size={16} strokeWidth={1.5} />
+              <span>Prev</span>
             </button>
             <button
               type="button"
@@ -521,11 +531,13 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
             >
               {beat < 5 ? (
                 <>
-                  Next Beat <ChevronRight size={16} />
+                  <span>Next beat</span>
+                  <ChevronRight size={16} strokeWidth={1.5} />
                 </>
               ) : (
                 <>
-                  <RotateCcw size={15} /> Replay Ep
+                  <RotateCcw size={16} strokeWidth={1.5} />
+                  <span>Replay</span>
                 </>
               )}
             </button>
@@ -536,15 +548,15 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
         <div className="studio-toggles-row">
           <button
             type="button"
-            className={`hud-tool-btn ${showSafeZones ? 'active' : ''}`}
+            className={`studio-seg-btn ${showSafeZones ? 'active' : ''}`}
             onClick={() => setShowSafeZones((v) => !v)}
           >
-            {showSafeZones ? <EyeOff size={15} /> : <Eye size={15} />}
-            <span>YT Safe Zone</span>
+            {showSafeZones ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
+            <span>YT safe zone</span>
           </button>
-          <button type="button" className="hud-tool-btn" onClick={onToggleMute}>
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            <span>{muted ? 'Muted' : 'SFX On'}</span>
+          <button type="button" className="studio-seg-btn" onClick={onToggleMute}>
+            {muted ? <VolumeX size={16} strokeWidth={1.5} /> : <Volume2 size={16} strokeWidth={1.5} />}
+            <span>{muted ? 'Muted' : 'Sound on'}</span>
           </button>
         </div>
 
@@ -552,19 +564,24 @@ export const ShortsStudio: React.FC<ShortsStudioProps> = ({
         {script && (
           <div className="teleprompter-box">
             <div className="teleprompter-title">
-              <FileText size={14} /> VOICEOVER TELEPROMPTER (45s)
+              <FileText size={16} strokeWidth={1.5} />
+              <span>Voiceover teleprompter (45s)</span>
             </div>
             <div className={`tp-line ${beat === 0 ? 'is-live' : ''}`}>
-              <span>0–3s HOOK:</span> {script.hook0to3s}
+              <span>0–3s Hook</span>
+              {script.hook0to3s}
             </div>
             <div className={`tp-line ${beat === 1 || beat === 2 ? 'is-live' : ''}`}>
-              <span>3–14s DILEMMA:</span> {script.dilemma3to14s}
+              <span>3–14s Dilemma</span>
+              {script.dilemma3to14s}
             </div>
             <div className={`tp-line ${beat === 3 || beat === 4 ? 'is-live' : ''}`}>
-              <span>20–36s TWIST:</span> {script.twistReveal20to36s}
+              <span>20–36s Reveal</span>
+              {script.twistReveal20to36s}
             </div>
             <div className={`tp-line ${beat === 5 ? 'is-live' : ''}`}>
-              <span>36–48s MANTRA:</span> {script.bachavMantra36to48s}
+              <span>36–48s Rule</span>
+              {script.bachavMantra36to48s}
             </div>
           </div>
         )}

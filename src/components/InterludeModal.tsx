@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { BellRing, ArrowRight, Unlock } from 'lucide-react'
+import { ArrowRight, Bell, Unlock } from 'lucide-react'
 import type { BossInterlude, LangCode } from '../types/game'
 
 interface InterludeModalProps {
@@ -29,39 +29,35 @@ export const InterludeModal: React.FC<InterludeModalProps> = ({
 
   const bannerText =
     lang === 'hi'
-      ? 'मैनेजर का अर्जेंट संदेश'
+      ? 'मैनेजर की पर्ची'
       : lang === 'hinglish'
-        ? 'BOSS KA URGENT MEMO'
-        : 'INCOMING DESK MEMO'
-  const badgeText = lang === 'hi' ? 'बॉस' : 'BOSS'
+        ? 'Manager ka memo'
+        : 'Office memo'
   const ctaText =
     lang === 'hi'
-      ? 'काउंटर पर वापस चलो'
+      ? 'काउंटर पर वापस चलें'
       : lang === 'hinglish'
-        ? 'Counter Par Wapas Chalo'
-        : 'Back to the Loan Window'
+        ? 'Counter par wapas chalein'
+        : 'Back to the counter'
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={bannerText}>
-      <div className="interlude-card">
-        <div className="interlude-banner">
-          <BellRing size={18} />
+      <div className="interlude-card ledger-accent-left">
+        <div className="interlude-meta-row">
+          <Bell size={16} strokeWidth={1.5} />
           <span>{bannerText}</span>
         </div>
 
         <div className="interlude-sender">
-          <div className="boss-avatar-badge">{badgeText}</div>
-          <div>
-            <div className="interlude-name">{interlude.senderName}</div>
-            <div className="interlude-role">{interlude.senderTitle}</div>
-          </div>
+          <div className="interlude-name">{interlude.senderName}</div>
+          <div className="interlude-role">{interlude.senderTitle}</div>
         </div>
 
         <h2 className="interlude-subject">{interlude.subject}</h2>
         <p className="interlude-body">{interlude.body}</p>
 
         <div className="interlude-unlock">
-          <Unlock size={16} />
+          <Unlock size={16} strokeWidth={1.5} />
           <span>{interlude.unlockedFeature}</span>
         </div>
 
@@ -71,7 +67,8 @@ export const InterludeModal: React.FC<InterludeModalProps> = ({
           className="btn-primary-lg full-width"
           onClick={onContinue}
         >
-          {ctaText} <ArrowRight size={18} />
+          <span>{ctaText}</span>
+          <ArrowRight size={16} strokeWidth={1.5} />
         </button>
       </div>
     </div>

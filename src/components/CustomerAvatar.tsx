@@ -25,9 +25,9 @@ export const CustomerAvatar: React.FC<CustomerAvatarProps> = ({
       aria-hidden="true"
       className="customer-avatar-svg"
     >
-      {/* Background comic frame circle */}
-      <circle cx="70" cy="70" r="65" fill="#FFF8E7" stroke="#1A1A2E" strokeWidth="4" />
-      <circle cx="70" cy="70" r="59" fill={accentColor} fillOpacity="0.16" />
+      {/* Background ledger paper frame circle */}
+      <circle cx="70" cy="70" r="65" fill="#FDFBF7" stroke="#1F1B16" strokeWidth="2.5" />
+      <circle cx="70" cy="70" r="59" fill={accentColor} fillOpacity="0.10" />
 
       {/* Hair back layer for longer styles */}
       {hairStyle === 'bob' && (
