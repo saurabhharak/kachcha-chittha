@@ -56,37 +56,55 @@ export function evaluateLoanOption(
 
   switch (s.kind) {
     case 'fixed': {
-      const monthlyBase = calcMonthlyAmortizedPayment(principal, s.apr, s.termMonths)
+      const effectivePrincipal = s.principalOverride ?? principal
+      const hasCashDiscountBase =
+        s.principalOverride !== undefined && s.principalOverride < principal
+      const baseLabel = hasCashDiscountBase
+        ? t(
+            lang,
+            'असली कैश कीमत (छूट के बाद)',
+            'Asli Cash Price (Discount ke baad)',
+            'Cash Price (After Discount)'
+          )
+        : undefined
+
+      const monthlyBase = calcMonthlyAmortizedPayment(effectivePrincipal, s.apr, s.termMonths)
       const addon = s.monthlyAddonFee ?? 0
-      const originationFee = Math.round(principal * ((s.originationFeePct ?? 0) / 100))
-      const flatUpfrontAddon = s.flatUpfrontAddon ?? 0
+      const originationFee = Math.round(
+        effectivePrincipal * ((s.originationFeePct ?? 0) / 100)
+      )
+      const flatUpfrontAddon = Math.round(s.flatUpfrontAddon ?? 0)
 
       if (s.earlyPayoffMonths && s.earlyPayoffMonths < s.termMonths) {
         const monthsPaid = s.earlyPayoffMonths
         const paymentsMade = monthlyBase * monthsPaid
-        const addonTotal = addon * monthsPaid
+        const addonTotal = Math.round(addon * monthsPaid)
         const remainingPrincipal = calcRemainingBalance(
-          principal,
+          effectivePrincipal,
           s.apr,
           s.termMonths,
           monthsPaid
         )
-        const flatPenalty = s.prepaymentPenalty ?? 0
+        const flatPenalty = Math.round(s.prepaymentPenalty ?? 0)
         const pctPenalty = Math.round(
           remainingPrincipal * ((s.prepaymentPenaltyPct ?? 0) / 100)
         )
         const totalPenalty = flatPenalty + pctPenalty
-        const interestPaid = Math.max(
-          0,
-          paymentsMade - (principal - remainingPrincipal)
+        const roundedInterest = Math.round(
+          Math.max(0, paymentsMade - (effectivePrincipal - remainingPrincipal))
         )
-        const totalProfit = Math.round(
-          interestPaid + originationFee + flatUpfrontAddon + totalPenalty + addonTotal
-        )
-        const totalRepaid = principal + totalProfit
+        // Strict integer sum of rounded line items guarantees zero ₹1 receipt drift
+        const totalProfit =
+          roundedInterest + originationFee + flatUpfrontAddon + totalPenalty + addonTotal
+        const totalRepaid = effectivePrincipal + totalProfit
 
         const breakdownLines: ComputedLoanMetrics['breakdownLines'] = [
-          { label: t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Loan Amount)', 'Principal Borrowed'), value: principal },
+          {
+            label:
+              baseLabel ??
+              t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Loan Amount)', 'Principal Borrowed'),
+            value: effectivePrincipal,
+          },
           {
             label: t(
               lang,
@@ -94,7 +112,7 @@ export function evaluateLoanOption(
               `Byaaj (${monthsPaid} mahine tak)`,
               `Interest (${monthsPaid} mo before payoff)`
             ),
-            value: Math.round(interestPaid),
+            value: roundedInterest,
           },
         ]
         if (originationFee > 0) {
@@ -126,29 +144,35 @@ export function evaluateLoanOption(
         if (addonTotal > 0) {
           breakdownLines.push({
             label: t(lang, 'मासिक ऐड-ऑन चार्ज', 'Monthly Add-On Charges', 'Add-On Protection Fees'),
-            value: Math.round(addonTotal),
+            value: addonTotal,
             highlight: true,
           })
         }
 
         return {
-          principal,
+          principal: effectivePrincipal,
+          effectiveBaseLabel: baseLabel,
           headlineMonthlyPayment: Math.round(monthlyBase + addon),
           totalRepaid,
           totalProfit,
-          effectiveTotalMultiplier: totalRepaid / principal,
+          effectiveTotalMultiplier: totalRepaid / effectivePrincipal,
           breakdownLines,
         }
       }
 
       const totalScheduledPayments = monthlyBase * s.termMonths
-      const totalInterest = Math.round(totalScheduledPayments - principal)
+      const totalInterest = Math.round(totalScheduledPayments - effectivePrincipal)
       const totalAddon = Math.round(addon * s.termMonths)
       const totalProfit = totalInterest + originationFee + flatUpfrontAddon + totalAddon
-      const totalRepaid = principal + totalProfit
+      const totalRepaid = effectivePrincipal + totalProfit
 
       const breakdownLines: ComputedLoanMetrics['breakdownLines'] = [
-        { label: t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Principal)', 'Principal Borrowed'), value: principal },
+        {
+          label:
+            baseLabel ??
+            t(lang, 'मूलधन (लोन राशि)', 'Mool Dhan (Principal)', 'Principal Borrowed'),
+          value: effectivePrincipal,
+        },
         {
           label: t(
             lang,
@@ -192,11 +216,12 @@ export function evaluateLoanOption(
       }
 
       return {
-        principal,
+        principal: effectivePrincipal,
+        effectiveBaseLabel: baseLabel,
         headlineMonthlyPayment: Math.round(monthlyBase + addon),
         totalRepaid,
         totalProfit,
-        effectiveTotalMultiplier: totalRepaid / principal,
+        effectiveTotalMultiplier: totalRepaid / effectivePrincipal,
         breakdownLines,
       }
     }
@@ -555,61 +580,74 @@ export function evaluateLoanOption(
     }
 
     case 'min_payment_card': {
+      // Simulates paying Minimum Amount Due until full payoff (or simulatedMonths cap).
+      // Per RBI Master Direction (Credit Card & Debit Card, 2022/2024), GST on finance
+      // charges is billed each cycle and is NOT capitalized into compounding principal.
       let balance = principal
       const monthlyRate = s.apr / 100 / 12
+      const gstPct = s.gstOnInterestPct ?? 0
       let totalInterest = 0
+      let totalGst = 0
+      let monthsElapsed = 0
       const firstMinPayment = Math.max(
         s.minPaymentFloor,
         Math.round(principal * (s.minPaymentPct / 100))
       )
 
       for (let m = 0; m < s.simulatedMonths && balance > 0.01; m++) {
+        monthsElapsed += 1
         const interest = balance * monthlyRate
+        const gst = interest * (gstPct / 100)
         totalInterest += interest
+        totalGst += gst
         const minPay = Math.max(s.minPaymentFloor, balance * (s.minPaymentPct / 100))
-        const payment = Math.min(balance + interest, minPay)
-        balance = balance + interest - payment
+        const paymentExGst = Math.min(balance + interest, minPay)
+        balance = balance + interest - paymentExGst
       }
 
+      // If cap reached before full payoff, settle remaining principal at end so principalPaid === principal
+      const principalPaid = principal
       const roundedInterest = Math.round(totalInterest)
-      const remainingBalance = Math.round(balance)
-      const totalRepaid = principal + roundedInterest
-      const yrs = Math.round(s.simulatedMonths / 12)
+      const roundedGst = Math.round(totalGst)
+      const totalProfit = roundedInterest + roundedGst
+      const totalRepaid = principalPaid + totalProfit
+      const yrsText = (monthsElapsed / 12).toFixed(1).replace(/\.0$/, '')
 
       const breakdownLines: ComputedLoanMetrics['breakdownLines'] = [
         {
           label: t(lang, 'शुरुआती कार्ड बिल', 'Initial Card Bill', 'Initial Card Balance'),
-          value: principal,
+          value: principalPaid,
         },
         {
           label: t(
             lang,
-            `चक्रवृद्धि ब्याज (${yrs} साल Minimum Due पर)`,
-            `Compounded Byaaj (${yrs} yrs Minimum Due par)`,
-            `Compounded Interest (${yrs} yrs paying minimums)`
+            `चक्रवृद्धि ब्याज (${monthsElapsed} माह / ~${yrsText} साल @ ${s.apr}%)`,
+            `Compounded Byaaj (${monthsElapsed} mo / ~${yrsText} yrs @ ${s.apr}%)`,
+            `Compounded Interest (${monthsElapsed} mo / ~${yrsText} yrs @ ${s.apr}%)`
           ),
           value: roundedInterest,
           highlight: true,
         },
       ]
-      if (remainingBalance > 100) {
+      if (roundedGst > 0) {
         breakdownLines.push({
           label: t(
             lang,
-            `(${yrs} साल बाद भी बाकी मूलधन!)`,
-            `(${yrs} saal baad bhi baki balance!)`,
-            `(Balance STILL unpaid after ${yrs} yrs!)`
+            `ब्याज पर ${gstPct}% GST (RBI नियमानुसार गैर-चक्रवृद्धि)`,
+            `Byaaj par ${gstPct}% GST (Non-compounded)`,
+            `${gstPct}% GST on Finance Charges`
           ),
-          value: remainingBalance,
+          value: roundedGst,
+          highlight: true,
         })
       }
 
       return {
-        principal,
+        principal: principalPaid,
         headlineMonthlyPayment: firstMinPayment,
         totalRepaid,
-        totalProfit: roundedInterest,
-        effectiveTotalMultiplier: totalRepaid / principal,
+        totalProfit,
+        effectiveTotalMultiplier: totalRepaid / principalPaid,
         breakdownLines,
       }
     }

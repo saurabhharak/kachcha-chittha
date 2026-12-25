@@ -3,6 +3,8 @@ export type LoanStructure =
       kind: 'fixed'
       apr: number // Annual Percentage Rate (reducing balance) as percentage, e.g. 12.5
       termMonths: number
+      /** Optional net principal borrowed when upfront cash discount applies (e.g. ₹74k cash price vs ₹80k MRP) */
+      principalOverride?: number
       originationFeePct?: number // e.g. 5 means 5% upfront processing fee
       flatUpfrontAddon?: number // e.g. ₹12,000 mandatory bundled insurance
       monthlyAddonFee?: number // recurring junk add-on fee per month
@@ -75,6 +77,8 @@ export type LoanStructure =
       minPaymentPct: number
       minPaymentFloor: number
       simulatedMonths: number
+      /** Optional non-capitalized GST % on monthly finance charges (18% per Indian GST & RBI rules) */
+      gstOnInterestPct?: number
     }
   | {
       kind: 'balloon_interest_only'

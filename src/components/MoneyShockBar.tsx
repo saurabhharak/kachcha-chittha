@@ -22,7 +22,9 @@ export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
   compact = false,
 }) => {
   const safeTotal = Math.max(totalRepaid, principal, 1)
-  const principalPct = Math.max(14, Math.min(92, Math.round((principal / safeTotal) * 100)))
+  const truePrincipalPct = Math.round((principal / safeTotal) * 100)
+  const trueExtraPct = Math.max(0, 100 - truePrincipalPct)
+  const principalPct = Math.max(14, Math.min(92, truePrincipalPct))
   const extraPct = Math.max(0, 100 - principalPct)
   const extraRatePct = Math.round((profit / Math.max(1, principal)) * 100)
 
@@ -59,7 +61,7 @@ export const MoneyShockBar: React.FC<MoneyShockBarProps> = ({
       <div
         className="shock-track"
         role="img"
-        aria-label={`${barBaseLbl} ${principalPct}%, ${extraCalloutLbl} ${extraPct}%`}
+        aria-label={`${barBaseLbl} ${truePrincipalPct}%, ${extraCalloutLbl} ${trueExtraPct}%`}
       >
         <div className="shock-fill-base" style={{ width: `${principalPct}%` }}>
           {principalPct >= 28 && <span>{barBaseLbl}</span>}
