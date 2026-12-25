@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import {
   AlertTriangle,
   Check,
-  Film,
   Home,
   Mail,
   MessageCircle,
@@ -22,7 +21,6 @@ interface BossEmailReportProps {
   reputation: number
   onRestart: () => void
   onGoHome: () => void
-  onOpenShorts: () => void
 }
 
 /**
@@ -154,7 +152,6 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
   reputation,
   onRestart,
   onGoHome,
-  onOpenShorts,
 }) => {
   const [copied, setCopied] = useState(false)
   const lang = getPackLang(pack.id)
@@ -404,9 +401,6 @@ export const BossEmailReport: React.FC<BossEmailReportProps> = ({
           </button>
           <button type="button" className="btn-outline-lg" onClick={onGoHome}>
             <Home size={18} /> {isHindi ? 'होम स्क्रीन' : 'Home'}
-          </button>
-          <button type="button" className="btn-outline-lg" onClick={onOpenShorts}>
-            <Film size={18} /> {isHindi ? '9:16 Shorts स्टूडियो' : '9:16 Shorts Studio'}
           </button>
         </div>
       </div>

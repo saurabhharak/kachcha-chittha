@@ -760,7 +760,7 @@ export const indiaJhatpatHinglishPack: GamePack = {
   languageLabel: 'Hinglish',
   name: 'Kachcha Chittha × Jhatpat Finance (Hinglish)',
   brandName: 'KACHCHA CHITTHA',
-  subtitle: '10 Real Indian Loan Traps — Hinglish YouTube Shorts & Play Mode',
+  subtitle: '10 Real Indian Loan Traps — Khel-Khel Mein Seekhein Asli Hisaab',
   shopName: 'JHATPAT FINANCE',
   bossName: 'Boss Tiwari',
   introTagline:

@@ -49,7 +49,7 @@ export const indiaJhatpatHindiPack: GamePack = {
   languageLabel: 'हिंदी',
   name: 'कच्चा चिट्ठा × झटपट फाइनेंस (हिंदी)',
   brandName: 'कच्चा चिट्ठा',
-  subtitle: '10 असली भारतीय लोन जाल — YouTube Shorts & Play Mode',
+  subtitle: '10 असली भारतीय लोन केस — खेल-खेल में सीखें असली हिसाब',
   locale: 'en-IN',
   currency: {
     code: 'INR',

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Calculator,
   CheckCircle2,
-  Film,
   Lightbulb,
   Play,
   ShieldAlert,
@@ -71,12 +70,44 @@ export const App: React.FC = () => {
   const [muted, setMuted] = useState(false)
 
   const resultBannerRef = useRef<HTMLElement | null>(null)
+  const secretTapCountRef = useRef(0)
+  const secretTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const handleSecretSignTap = () => {
+    secretTapCountRef.current += 1
+    if (secretTapTimerRef.current) clearTimeout(secretTapTimerRef.current)
+    if (secretTapCountRef.current >= 5) {
+      secretTapCountRef.current = 0
+      sound.playClick()
+      setPhase('shorts_studio')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    secretTapTimerRef.current = setTimeout(() => {
+      secretTapCountRef.current = 0
+    }, 1500)
+  }
 
   // Keep <html lang> and <title> in sync with active pack
   useEffect(() => {
     document.documentElement.lang = lang === 'hi' ? 'hi' : lang === 'hinglish' ? 'en-IN' : 'en-US'
     document.title = `${pack.brandName} × ${pack.shopName}`
   }, [lang, pack.brandName, pack.shopName])
+
+  // Secret Creator Shortcuts: Ctrl+Shift+Y or Alt+Shift+S toggles 9:16 YouTube Shorts Studio
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const isCtrlShiftY = (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'y'
+      const isAltShiftS = e.altKey && e.shiftKey && e.key.toLowerCase() === 's'
+      if (isCtrlShiftY || isAltShiftS) {
+        e.preventDefault()
+        setPhase((prev) => (prev === 'shorts_studio' ? 'title' : 'shorts_studio'))
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   // Auto-scroll to Result Banner on mobile/small viewports when an offer is stamped
   useEffect(() => {
@@ -143,12 +174,6 @@ export const App: React.FC = () => {
     setShowHint(false)
     setShowCalc(false)
     setPhase('playing')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const openShortsStudio = () => {
-    sound.playClick()
-    setPhase('shorts_studio')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -276,21 +301,18 @@ export const App: React.FC = () => {
             <span className="pill-badge pill-pack">{pack.brandName}</span>
           </div>
 
-          <div className="neon-sign">
+          <div className="neon-sign" onClick={handleSecretSignTap}>
             <div className="neon-sub">{ui?.shopSubBanner ?? 'FAST CASH • ZERO QUESTIONS'}</div>
             <h1 className="neon-title">{pack.shopName}</h1>
           </div>
 
           <p className="title-tagline">{pack.introTagline}</p>
 
-          {/* Primary CTAs ABOVE the 3 rule cards so mobile viewers see Play immediately! */}
+          {/* Primary CTA ABOVE the 3 rule cards so mobile viewers see Play immediately! */}
           <div className="title-actions">
             <button type="button" className="btn-primary-xl" onClick={startShift}>
               <Play size={20} fill="currentColor" />{' '}
               {ui?.clockInBtn ?? `Clock In & Start Shift (${pack.scenarios.length} Customers)`}
-            </button>
-            <button type="button" className="btn-studio-xl" onClick={openShortsStudio}>
-              <Film size={20} /> {ui?.shortsStudioBtn ?? '9:16 YouTube Shorts Studio'}
             </button>
           </div>
 
@@ -347,7 +369,6 @@ export const App: React.FC = () => {
           setPhase('title')
           window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
-        onOpenShorts={openShortsStudio}
       />
     )
   }
@@ -406,16 +427,6 @@ export const App: React.FC = () => {
         </div>
 
         <div className="hud-right">
-          <button
-            type="button"
-            className="hud-tool-btn studio-shortcut hide-on-mobile"
-            onClick={openShortsStudio}
-            title="Open 9:16 YouTube Shorts Recording Studio"
-          >
-            <Film size={15} />
-            <span>9:16 Shorts</span>
-          </button>
-
           <button
             type="button"
             className={`hud-tool-btn ${showHint ? 'active' : ''}`}
